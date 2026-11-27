@@ -56,6 +56,39 @@
       restartTimer(); // give them the full time on the photo they picked
     });
 
+    // Scrolling down the page flicks through the photos as the banner passes by (and back
+    // up again as you scroll back). The page itself scrolls normally; nothing is hijacked.
+    // Only on wide screens, where the photo fills the banner behind the words.
+    const wide = window.matchMedia('(min-width: 901px)');
+    let ticking = false;
+    function followScroll() {
+      ticking = false;
+      if (!wide.matches) return;
+      const top = banner.getBoundingClientRect().top + window.scrollY;
+      const range = banner.offsetHeight * 0.65;
+      const progress = Math.min(Math.max((window.scrollY - top) / range, 0), 0.999);
+      const target = Math.floor(progress * slides.length);
+      if (target !== current) {
+        show(target);
+        restartTimer();
+      }
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(followScroll); }
+    }, { passive: true });
+
+    // Sideways two-finger swipe on a trackpad (or sideways wheel) over the banner
+    let lastSwipe = 0;
+    banner.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) < 20 || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+      e.preventDefault(); // stops the browser treating it as "go back a page"
+      const now = Date.now();
+      if (now - lastSwipe < 600) return;
+      lastSwipe = now;
+      show(current + (e.deltaX > 0 ? 1 : -1));
+      restartTimer();
+    }, { passive: false });
+
     dots[0].classList.add('active');
     dots[0].setAttribute('aria-current', 'true');
     restartTimer();

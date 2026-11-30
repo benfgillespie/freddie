@@ -2,7 +2,7 @@
 // Accepts: { included: {id, choice}, extras: [{id, choice, qty}], region }
 // The hamper is a flat £50 line item; extras are priced at product.price - £5.
 // Stock is tracked the same way as /api/checkout (metadata[items] → stripe-webhook → blob).
-import { PRODUCTS, SHIPPING, postageFor, variantKey } from './_shop.js';
+import { PRODUCTS, HAMPER_SHIPPING, postageFor, variantKey } from './_shop.js';
 import { loadSold, stockLeft } from './_stock.js';
 
 export default async function handler(req, res) {
@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   if (!key) return res.status(503).json({ error: 'Payments aren\'t switched on yet. Please try again soon.' });
 
   const { included, extras = [], region: regionId } = req.body || {};
-  const region = SHIPPING.find(r => r.id === regionId);
+  const region = HAMPER_SHIPPING.find(r => r.id === regionId);
   if (!region || !included?.id) {
     return res.status(400).json({ error: 'Please choose a region and your included item.' });
   }

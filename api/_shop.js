@@ -134,15 +134,21 @@ export const PRODUCTS = [
 
 // Postage per order, in pence. "small" is up to 2 items, "large" is 3 or more.
 export const SHIPPING = [
-  { id: 'uk', label: 'UK', small: 400, large: 400, countries: ['GB'] },
+  { id: 'uk', label: 'UK', small: 350, large: 500, countries: ['GB'] },
   {
-    id: 'europe', label: 'Europe', small: 1500, large: 1500,
+    id: 'europe', label: 'Europe', small: 1200, large: 1500,
     countries: ['IE', 'FR', 'DE', 'ES', 'PT', 'IT', 'NL', 'BE', 'LU', 'AT', 'CH', 'DK', 'SE', 'NO', 'FI', 'IS',
       'PL', 'CZ', 'SK', 'HU', 'SI', 'HR', 'GR', 'CY', 'MT', 'EE', 'LV', 'LT', 'RO', 'BG', 'MC', 'GI'],
   },
-  { id: 'usa', label: 'USA', small: 2500, large: 2500, countries: ['US'] },
-  { id: 'aus-nz', label: 'Australia / New Zealand', small: 3000, large: 3000, countries: ['AU', 'NZ'] },
+  { id: 'usa', label: 'USA', small: 1200, large: 1500, countries: ['US'] },
+  { id: 'aus-nz', label: 'Australia / New Zealand', small: 1500, large: 1800, countries: ['AU', 'NZ'] },
 ];
+
+// The Christmas hamper has its own flat postage (Royal Mail Tracked), whatever is in the box.
+export const HAMPER_SHIPPING = SHIPPING.map(r => ({
+  ...r,
+  ...({ uk: { small: 400, large: 400 }, europe: { small: 1500, large: 1500 }, usa: { small: 2500, large: 2500 }, 'aus-nz': { small: 3000, large: 3000 } }[r.id]),
+}));
 
 export const variantKey = (product, choice) =>
   Object.keys(product.options).map(name => choice[name]).join('|');

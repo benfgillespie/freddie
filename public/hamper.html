@@ -163,7 +163,7 @@
     .i-card:hover { border-color: var(--border-3); }
     .i-card.focused { border-color: var(--gold); }
     .i-card.sold-out { opacity: .4; cursor: not-allowed; }
-    .i-card-img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #1a1a18; }
+    .i-card-img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 35%; display: block; background: #1a1a18; }
     .i-card-body { padding: 8px 10px; }
     .i-card-name {
       font-family: 'Barlow Condensed', sans-serif;
@@ -216,6 +216,15 @@
     .col-tile.sel { border-color: var(--gold); }
     .col-tile.sel span { background: var(--gold); color: #0B0B0C; }
     .col-tile.na { opacity: .35; cursor: not-allowed; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 14px 16px; }
+    .swatch { background: none; border: 0; padding: 0; cursor: pointer; color: var(--text); text-align: center; width: 76px; font-family: inherit; }
+    .swatch i { display: block; width: 48px; height: 48px; margin: 0 auto 6px; border-radius: 50%; border: 2px solid var(--border-3); box-shadow: 0 0 0 3px #111110 inset; transition: transform .12s, border-color .12s; }
+    .swatch span { display: block; font: 600 11px 'Barlow Condensed', sans-serif; letter-spacing: .05em; text-transform: uppercase; line-height: 1.15; color: var(--text-secondary); }
+    .swatch:hover i { border-color: var(--gold); transform: scale(1.06); }
+    .swatch.sel i { border-color: var(--gold); box-shadow: 0 0 0 3px #111110 inset, 0 0 0 2px var(--gold); }
+    .swatch.sel span { color: var(--gold); }
+    .swatch.na { opacity: .35; cursor: not-allowed; }
+    .swatch.na i { filter: grayscale(.4); }
     .opts-colour-img { margin-top: 12px; max-height: 120px; width: auto; border: 1px solid var(--border-1); }
 
     /* ── Selected item card ── */
@@ -262,7 +271,7 @@
       box-shadow: 4px 4px 0 #000;
       transition: transform .1s, box-shadow .1s, background .15s;
     }
-    .extra-cat-btn img { width: 64px; height: 80px; object-fit: contain; background: #1a1a18; flex-shrink: 0; }
+    .extra-cat-btn img { width: 64px; height: 80px; object-fit: cover; object-position: center 30%; background: #1a1a18; flex-shrink: 0; }
     .extra-cat-btn .cat-txt { display: block; }
     .extra-cat-btn .cat-plus { color: var(--gold); margin-right: 4px; }
     .extra-cat-btn .cat-pr { display: block; margin-top: 5px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--gold); }
@@ -294,7 +303,7 @@
     .ex-pick-card:hover { border-color: var(--border-3); }
     .ex-pick-card.focused { border-color: var(--gold); }
     .ex-pick-card.sold-out { opacity: .4; cursor: not-allowed; }
-    .ex-pick-img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #1a1a18; }
+    .ex-pick-img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 35%; display: block; background: #1a1a18; }
     .ex-pick-name {
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 11px; font-weight: 700;
@@ -764,7 +773,19 @@
     function variantLabel(product, choice) {
       return Object.keys(product.options || {}).map(n => choice[n]).filter(Boolean).join(' · ');
     }
+    // Wearing photos (the crew in the tees) win over the hanging photos
+    function wornFor(p, colour) {
+      const lb = p.lookbook;
+      if (!lb) return null;
+      if (colour) return lb[colour] && lb[colour].length ? lb[colour] : null;
+      const all = [];
+      Object.entries(lb).forEach(([k, v]) => { if (k !== 'card' && Array.isArray(v)) v.forEach(u => { if (!all.includes(u)) all.push(u); }); });
+      return all.length ? all : null;
+    }
+    function cardPhoto(p) { return (p.lookbook && p.lookbook.card) || p.images[0]; }
     function productThumb(p, choice) {
+      const worn = wornFor(p, choice && choice.Colour);
+      if (worn) return worn[0];
       if (p.colourPhotos && choice && choice.Colour && p.colourPhotos[choice.Colour]) {
         return p.colourPhotos[choice.Colour];
       }
@@ -814,10 +835,15 @@
       if (key !== leftKey) {
         leftKey = key;
         leftCrew = false; // looking at something new: show it
-        const want = (p.colourPhotos && ch.Colour && p.colourPhotos[ch.Colour]) || p.images[0];
-        leftImgs = p.images.slice();
-        if (!leftImgs.includes(want)) leftImgs.unshift(want);
-        leftIdx = leftImgs.indexOf(want);
+        const worn = wornFor(p, ch.Colour);
+        if (worn) {
+          leftImgs = worn.slice(); leftIdx = 0;
+        } else {
+          const want = (p.colourPhotos && ch.Colour && p.colourPhotos[ch.Colour]) || p.images[0];
+          leftImgs = p.images.slice();
+          if (!leftImgs.includes(want)) leftImgs.unshift(want);
+          leftIdx = leftImgs.indexOf(want);
+        }
       }
       if (leftCrew) { v.hidden = true; crew.hidden = false; toPick.hidden = false; return; }
       crew.hidden = true; v.hidden = false; toPick.hidden = true;
@@ -879,7 +905,7 @@
       const focused = selId === p.id;
       return `<div class="i-card${focused ? ' focused' : ''}${soldOut ? ' sold-out' : ''}"
                    onclick="${soldOut ? '' : `focusPick('${p.id}')`}" data-id="${p.id}">
-        <img class="i-card-img" src="${p.images[0]}" alt="${p.name}" loading="lazy">
+        <img class="i-card-img" src="${cardPhoto(p)}" alt="${p.name}" loading="lazy">
         <div class="i-card-body">
           <div class="i-card-name">${p.name}</div>
           <div class="i-card-price">${soldOut ? 'Sold out' : fmt(p.price) + ' value'}</div>
@@ -899,15 +925,30 @@
       });
     }
 
-    // Every colour shown as its own photo so people can see exactly what they're ordering
-    function colourTiles(p, vals, selected, handler, choice) {
+    // Caps: each colourway shown as its own photo (a dot can't show a two-tone cap properly)
+    function capTiles(p, vals, selected, handler, choice) {
       let h = '<div class="col-tiles">';
       vals.forEach(val => {
         const ok = optAvailable(p, choice, 'Colour', val);
-        const photo = p.colourPhotos[val] || p.images[0];
+        const photo = (p.colourPhotos && p.colourPhotos[val]) || p.images[0];
         h += `<button type="button" class="col-tile${selected === val ? ' sel' : ''}${ok ? '' : ' na'}" ${ok ? '' : 'disabled'}
                       onclick="${handler}('Colour','${val.replace(/'/g, "\\'")}')">
           <img src="${photo}" alt="${val}" loading="lazy"><span>${val}${ok ? '' : ' (sold out)'}</span>
+        </button>`;
+      });
+      return h + '</div>';
+    }
+
+    // Every colour shown as a swatch dot with its name, so people see exactly what they're ordering
+    function colourTiles(p, vals, selected, handler, choice) {
+      if (p.id.includes('-cap')) return capTiles(p, vals, selected, handler, choice);
+      let h = '<div class="swatch-row">';
+      vals.forEach(val => {
+        const ok = optAvailable(p, choice, 'Colour', val);
+        const bg = (p.swatches && p.swatches[val]) || '#777';
+        h += `<button type="button" class="swatch${selected === val ? ' sel' : ''}${ok ? '' : ' na'}" ${ok ? 'title="' + val + '"' : 'disabled title="' + val + ' (sold out)"'}
+                      aria-label="${val}${ok ? '' : ' (sold out)'}" onclick="${handler}('Colour','${val.replace(/'/g, "\\'")}')">
+          <i style="background:${bg}"></i><span>${val}${ok ? '' : ' (sold out)'}</span>
         </button>`;
       });
       return h + '</div>';
@@ -980,7 +1021,7 @@
       const capMin = caps.length ? Math.min(...caps.map(p => p.price - 500)) : 0;
       let h = '';
       const btn = (cat, label, list, minP) => `<button class="extra-cat-btn${extraCat === cat ? ' open' : ''}" onclick="toggleExtraCat('${cat}')">
-        <img src="${list[0].images[0]}" alt="">
+        <img src="${cardPhoto(list[0])}" alt="">
         <span class="cat-txt"><span class="cat-plus">+</span>${label}<span class="cat-pr">${list.length > 1 && cat === 'tee' ? 'from ' : ''}${fmt(minP)} &middot; &pound;5 off</span></span>
       </button>`;
       if (tees.length) h += btn('tee', 'Add a tee', tees, teeMin);
@@ -1009,7 +1050,7 @@
         const ep = p.price - 500;
         h += `<div class="ex-pick-card${focused ? ' focused' : ''}${soldOut ? ' sold-out' : ''}"
                    onclick="${soldOut ? '' : `focusExtra('${p.id}')`}">
-          <img class="ex-pick-img" src="${p.images[0]}" alt="${p.name}" loading="lazy">
+          <img class="ex-pick-img" src="${cardPhoto(p)}" alt="${p.name}" loading="lazy">
           <div class="ex-pick-name">${p.name}<br><span style="color:var(--gold);font-size:10px;">${soldOut ? 'Sold out' : fmt(ep)}</span></div>
         </div>`;
       });

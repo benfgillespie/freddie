@@ -132,6 +132,50 @@ export const PRODUCTS = [
   },
 ];
 
+// Swatch colours (the dot people tap) and wearing photos (the crew in the tees) for the hamper range.
+// lookbook: a list of worn photos per colour; null means there is no wearing photo of that colour yet,
+// so the old hanging photo is used until there is one. card = the photo on the picker card.
+const LOOK = n => `/img/shop/hamper-crew-${n}.jpg?v=3`;
+const RANGE_EXTRAS = {
+  'gfp-uhaul-tee': {
+    swatches: { 'Off White': '#efece4', 'Black': '#141414' },
+    lookbook: { card: LOOK(2), 'Black': [LOOK(2), LOOK(7), LOOK(4), LOOK(1)], 'Off White': null },
+  },
+  'gfp-nwa-tee': {
+    swatches: { 'Faded Coal': '#3d3e40', 'Faded Eucalyptus': '#9a9a86' },
+    lookbook: { card: LOOK(3), 'Faded Eucalyptus': [LOOK(3), LOOK(1)], 'Faded Coal': null },
+  },
+  'gfp-secret-spot-tee': {
+    swatches: { 'Faded Burgundy': '#8b4650', 'Faded Navy': '#566078' },
+    lookbook: { card: LOOK(5), 'Faded Navy': [LOOK(5), LOOK(1)], 'Faded Burgundy': null },
+  },
+  'gfp-logo-tee-new': {
+    lookbook: { card: '/img/shop/hamper-logo-worn-1.jpg?v=1', worn: ['/img/shop/hamper-logo-worn-1.jpg?v=1', '/img/shop/hamper-logo-worn-2.jpg?v=2', '/img/shop/hamper-logo-worn-3.jpg?v=1', '/img/shop/hamper-logo-worn-4.jpg?v=1'] },
+  },
+  'gfp-generic-foiling-cap': {
+    swatches: {
+      'Wine & Black': 'linear-gradient(135deg, #6e2347 50%, #1d2748 50%)',
+      'Navy & White': 'linear-gradient(135deg, #1d2a4a 50%, #f2f2f2 50%)',
+      'Grey, Blue & Green': 'linear-gradient(135deg, #d9ec9a 34%, #1d2748 34% 67%, #a0a4a8 67%)',
+      'Navy & Yellow': 'linear-gradient(135deg, #2f5d9a 50%, #d9a521 50%)',
+      'Black': '#151a2b',
+    },
+  },
+  'gfp-podcast-cap': {
+    swatches: {
+      'Wine & Black': 'linear-gradient(135deg, #6e2347 50%, #1d2748 50%)',
+      'Navy & White': 'linear-gradient(135deg, #1d2a4a 50%, #f2f2f2 50%)',
+      'Grey, Blue & Green': 'linear-gradient(135deg, #d9ec9a 34%, #1d2748 34% 67%, #a0a4a8 67%)',
+      'Navy & Yellow': 'linear-gradient(135deg, #2f5d9a 50%, #d9a521 50%)',
+      'Black': '#151a2b',
+    },
+    lookbook: { card: LOOK(6), 'Navy & White': [LOOK(6)], 'Wine & Black': null, 'Grey, Blue & Green': null, 'Navy & Yellow': null, 'Black': null },
+  },
+  'gfp-mens-logo-tee': { swatches: { 'Blue': '#5e7aa6', 'Black': '#141414' } },
+  'gfp-wang-lordz-tee': { swatches: { 'Blue': '#5e7aa6', 'Black': '#141414', 'Lilac': '#b4a3c8' } },
+};
+for (const p of PRODUCTS) Object.assign(p, RANGE_EXTRAS[p.id] || {});
+
 // Postage per order, in pence. "small" is up to 2 items, "large" is 3 or more.
 export const SHIPPING = [
   { id: 'uk', label: 'UK', small: 350, large: 500, countries: ['GB'] },

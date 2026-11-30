@@ -277,6 +277,7 @@
     .extra-cat-btn .cat-pr { display: block; margin-top: 5px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--gold); }
     .extra-cat-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #000; background: #1b1a14; }
     .extra-cat-btn.open { background: var(--gold); color: #0B0B0C; }
+    .extra-cat-btn .cat-pr s { opacity: .6; margin-right: 2px; }
     .extra-cat-btn.open .cat-plus, .extra-cat-btn.open .cat-pr { color: #0B0B0C; }
     .extras-lead { font-size: 16px; color: var(--text-secondary); line-height: 1.45; margin: -6px 0 18px; }
     .extras-lead b { color: var(--gold); }
@@ -610,7 +611,7 @@
               </div>
               <span class="o-step-tag">Optional</span>
             </div>
-            <p class="extras-lead">Fancy another? Add as many tees and caps as you like, and <b>each one is £5 off</b> when you buy it with a hamper.</p>
+            <p class="extras-lead">Fancy another? Add as many tees and caps as you like, and <b>each one is £5 off</b> when you buy it with a hamper. Or grab more coffee, <b>£8 a bag</b> instead of £10.</p>
             <div class="o-extra-cats" id="extraCats"></div>
             <div id="extraPickerArea" hidden></div>
             <div id="extrasList"></div>
@@ -764,6 +765,7 @@
     function complete(product, choice) {
       return Object.keys(product.options || {}).every(n => choice[n]);
     }
+    const xp = p => (p.extraPrice != null ? p.extraPrice : p.price - 500); // price of an extra next to a hamper
     function fmt(p) { return '£' + (p % 100 ? (p / 100).toFixed(2) : (p / 100).toFixed(0)); }
     function ek(productId, choice) {
       const p = products.find(x => x.id === productId);
@@ -1017,15 +1019,17 @@
     function renderExtraCats() {
       const tees = products.filter(p => p.id.includes('-tee'));
       const caps = products.filter(p => p.id.includes('-cap'));
-      const teeMin = tees.length ? Math.min(...tees.map(p => p.price - 500)) : 0;
-      const capMin = caps.length ? Math.min(...caps.map(p => p.price - 500)) : 0;
+      const teeMin = tees.length ? Math.min(...tees.map(xp)) : 0;
+      const capMin = caps.length ? Math.min(...caps.map(xp)) : 0;
       let h = '';
-      const btn = (cat, label, list, minP) => `<button class="extra-cat-btn${extraCat === cat ? ' open' : ''}" onclick="toggleExtraCat('${cat}')">
+      const coffee = products.filter(p => p.id.includes('coffee'));
+      const btn = (cat, label, list, minP, note) => `<button class="extra-cat-btn${extraCat === cat ? ' open' : ''}" onclick="toggleExtraCat('${cat}')">
         <img src="${cardPhoto(list[0])}" alt="">
-        <span class="cat-txt"><span class="cat-plus">+</span>${label}<span class="cat-pr">${list.length > 1 && cat === 'tee' ? 'from ' : ''}${fmt(minP)} &middot; &pound;5 off</span></span>
+        <span class="cat-txt"><span class="cat-plus">+</span>${label}<span class="cat-pr">${note || ((list.length > 1 && cat === 'tee' ? 'from ' : '') + fmt(minP) + ' &middot; &pound;5 off')}</span></span>
       </button>`;
       if (tees.length) h += btn('tee', 'Add a tee', tees, teeMin);
       if (caps.length) h += btn('cap', 'Add a cap', caps, capMin);
+      if (coffee.length) h += btn('coffee', 'Add coffee', coffee, xp(coffee[0]), '<s>' + fmt(coffee[0].price) + '</s> ' + fmt(xp(coffee[0])) + ' a bag (max ' + coffee[0].maxPerOrder + ')');
       e('extraCats').innerHTML = h;
     }
 
@@ -1041,17 +1045,17 @@
       const area = e('extraPickerArea');
       if (!extraCat) { area.hidden = true; updateLeftView(); return; }
       area.hidden = false;
-      const catProducts = products.filter(p => extraCat === 'tee' ? p.id.includes('-tee') : p.id.includes('-cap'));
+      const catProducts = products.filter(p => extraCat === 'tee' ? p.id.includes('-tee') : extraCat === 'cap' ? p.id.includes('-cap') : p.id.includes('coffee'));
       let h = '<div class="ex-pick-grid">';
       catProducts.forEach(p => {
         const totalStock = Object.values(p.stock).reduce((s, v) => s + v, 0);
         const soldOut = totalStock === 0;
         const focused = extraFocusId === p.id;
-        const ep = p.price - 500;
+        const ep = xp(p);
         h += `<div class="ex-pick-card${focused ? ' focused' : ''}${soldOut ? ' sold-out' : ''}"
                    onclick="${soldOut ? '' : `focusExtra('${p.id}')`}">
           <img class="ex-pick-img" src="${cardPhoto(p)}" alt="${p.name}" loading="lazy">
-          <div class="ex-pick-name">${p.name}<br><span style="color:var(--gold);font-size:10px;">${soldOut ? 'Sold out' : fmt(ep)}</span></div>
+          <div class="ex-pick-name">${p.name}<br><span style="color:var(--gold);font-size:10px;">${soldOut ? 'Sold out' : (p.extraPrice != null ? '<s style="opacity:.6">' + fmt(p.price) + '</s> ' : '') + fmt(ep)}</span></div>
         </div>`;
       });
       h += '</div>';
@@ -1060,6 +1064,7 @@
         const p = products.find(x => x.id === extraFocusId);
         if (p) {
           for (const [optName, vals] of optionEntries(p)) {
+            if (vals.length === 1) continue; // nothing to choose
             if (optName === 'Colour' && p.colourPhotos) {
               h += `<div class="opt-grp"><div class="opt-grp-label">Colour</div>${colourTiles(p, vals, extraCh.Colour, 'pickExOpt', extraCh)}</div>`;
               continue;
@@ -1090,6 +1095,8 @@
     function focusExtra(productId) {
       extraFocusId = productId;
       extraCh = {};
+      const fp = products.find(x => x.id === productId);
+      if (fp) Object.entries(fp.options || {}).forEach(([n, vs]) => { if (vs.length === 1) extraCh[n] = vs[0]; });
       renderExtraPicker();
     }
 
@@ -1098,9 +1105,16 @@
       renderExtraPicker();
     }
 
+    // How many of this product are already in the extras (for per-order caps like the extra coffee)
+    function extrasOf(p) { return [...extrasMap.values()].filter(x => x.product.id === p.id).reduce((n, x) => n + x.qty, 0); }
+    function atCap(p) {
+      if (p.maxPerOrder && extrasOf(p) >= p.maxPerOrder) { alert('That\u2019s the most we can send with one hamper: ' + p.maxPerOrder + ' ' + p.name.toLowerCase() + 's.'); return true; }
+      return false;
+    }
     function addExtra() {
       const p = products.find(x => x.id === extraFocusId);
       if (!p || !complete(p, extraCh)) return;
+      if (atCap(p)) return;
       const key = ek(p.id, extraCh);
       if (extrasMap.has(key)) {
         if (extrasMap.get(key).qty + 1 > stock(p, extraCh)) { alert('Sorry, we only have ' + stock(p, extraCh) + ' of those left.'); return; }
@@ -1118,7 +1132,7 @@
     function renderExtrasList() {
       let h = '';
       extrasMap.forEach((item, key) => {
-        const ep = item.product.price - 500;
+        const ep = xp(item.product);
         const lbl = variantLabel(item.product, item.choice);
         const thumb = productThumb(item.product, item.choice);
         const safeKey = key.replace(/'/g, "\\'");
@@ -1144,6 +1158,7 @@
       const item = extrasMap.get(key);
       if (!item) return;
       if (delta > 0 && item.qty + delta > stock(item.product, item.choice)) return; // no more in stock
+      if (delta > 0 && atCap(item.product)) return;
       item.qty = Math.max(0, item.qty + delta);
       if (item.qty === 0) extrasMap.delete(key);
       renderExtrasList();
@@ -1198,7 +1213,7 @@
     function updateSummary() {
       syncNudgeLabel();
       let runExtras = 0, runCount = 0;
-      extrasMap.forEach(item => { runExtras += (item.product.price - 500) * item.qty; runCount += item.qty; });
+      extrasMap.forEach(item => { runExtras += xp(item.product) * item.qty; runCount += item.qty; });
       const runTotal = fmt(5000 + runExtras);
       e('runTotal').textContent = runTotal;
       e('runTotalNudge').textContent = runTotal;
@@ -1221,7 +1236,7 @@
 
       let extHtml = '', extTotal = 0;
       extrasMap.forEach((item, key) => {
-        const ep = item.product.price - 500;
+        const ep = xp(item.product);
         const lt = ep * item.qty;
         extTotal += lt;
         const il = variantLabel(item.product, item.choice);

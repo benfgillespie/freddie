@@ -2,7 +2,7 @@
 // Accepts: { included: {id, choice}, extras: [{id, choice, qty}], region }
 // The hamper is a flat £50 line item; extras are priced at product.price - £5.
 // Stock is tracked the same way as /api/checkout (metadata[items] → stripe-webhook → blob).
-import { PRODUCTS, HAMPER_SHIPPING, HAMPER_BEANIE_PROMO, postageFor, variantKey } from './_shop.js';
+import { PRODUCTS, HAMPER_SHIPPING, HAMPER_BEANIE_PROMO, postageFor, variantKey, extraPriceOf } from './_shop.js';
 import { countHamperOrders } from './_stock.js';
 import { loadSold, stockLeft } from './_stock.js';
 
@@ -35,6 +35,14 @@ export default async function handler(req, res) {
     const valid = Object.entries(product.options || {}).every(([name, values]) => values.includes(choice[name]));
     if (!valid) return res.status(400).json({ error: `Please pick a size/colour for: ${product.name}.` });
     extraLines.push({ product, choice, qty, label: Object.keys(product.options || {}).map(n => choice[n]).join(' / ') });
+  }
+
+  // Some extras (the extra coffee bags) are capped per order so the parcel stays light enough
+  for (const product of new Set(extraLines.map(l => l.product))) {
+    const total = extraLines.filter(l => l.product === product).reduce((n, l) => n + l.qty, 0);
+    if (product.maxPerOrder && total > product.maxPerOrder) {
+      return res.status(400).json({ error: `Sorry, the most we can send with one hamper is ${product.maxPerOrder} ${product.name.toLowerCase()}s.` });
+    }
   }
 
   // Check stock
@@ -92,7 +100,7 @@ export default async function handler(req, res) {
     const idx = i + 1;
     form.append(`line_items[${idx}][quantity]`, String(qty));
     form.append(`line_items[${idx}][price_data][currency]`, 'gbp');
-    form.append(`line_items[${idx}][price_data][unit_amount]`, String(product.price - 500));
+    form.append(`line_items[${idx}][price_data][unit_amount]`, String(extraPriceOf(product)));
     form.append(`line_items[${idx}][price_data][product_data][name]`, `${product.name} – ${label}`);
     form.append(`line_items[${idx}][price_data][product_data][images][0]`, `${origin}${product.images[0]}`);
   });

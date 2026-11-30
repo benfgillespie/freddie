@@ -83,6 +83,19 @@ export const PRODUCTS = [
     colourPhotos: { 'Wine & Black': '/img/shop/hamper-podcast-cap-wine-front.jpg', 'Navy & White': '/img/shop/hamper-podcast-cap-navywhite-front.jpg', 'Grey, Blue & Green': '/img/shop/hamper-podcast-cap-greenblue-front.jpg', 'Navy & Yellow': '/img/shop/hamper-podcast-cap-navyyellow-front.jpg', 'Black': '/img/shop/hamper-podcast-cap-black-front.jpg' },
     stock: { 'Wine & Black': 3, 'Navy & White': 3, 'Grey, Blue & Green': 3, 'Navy & Yellow': 3, 'Black': 3 },
   },
+  {
+    id: 'gfp-coffee-bag',
+    name: 'Extra coffee bag',
+    price: 1000,
+    extraPrice: 800, // normally £10, £8 with a hamper
+    maxPerOrder: 3,  // keeps the parcel under the 2kg small-parcel limit
+    hamperOnly: true,
+    images: ['/img/shop/hamper-coffee-studio.jpg', '/img/shop/hamper-coffee-outdoor.jpg'],
+    description: 'GFP Signature Blend coffee, 200g of great tasting artisan coffee beans.',
+    fit: '',
+    options: { Size: ['200g'] },
+    stock: { '200g': 9999 }, // plenty: no count kept
+  },
   // ── Existing products ────────────────────────────────────────────────────
   {
     id: 'gfp-mens-logo-tee',
@@ -197,6 +210,9 @@ export const HAMPER_SHIPPING = SHIPPING.map(r => ({
 // "First 8 hamper orders get a free beanie": counted from startsAt (just after the refunded test order).
 // The note on the site disappears by itself once `limit` hamper orders have been paid.
 export const HAMPER_BEANIE_PROMO = { limit: 8, startsAt: '2026-11-30T15:35:01Z' };
+
+// What an extra costs next to a hamper: normally £5 off its shop price, unless it has its own extraPrice
+export const extraPriceOf = p => (p.extraPrice != null ? p.extraPrice : p.price - 500);
 
 export const variantKey = (product, choice) =>
   Object.keys(product.options).map(name => choice[name]).join('|');

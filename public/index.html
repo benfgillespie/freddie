@@ -418,8 +418,18 @@
       return raw.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/, '');
     }
 
+    // Pinned card at the front of "Latest Stuff". Set show to false to take it off again.
+    const PINNED_CARDS = [{
+      show: false, // hamper test period: switch to true to show the hamper card
+      kind: 'Hamper', title: 'The not-so-Christmassy Christmas hamper', date: '9999-12-31',
+      image: '/img/shop/hamper-full-square.jpg', pos: 'center',
+      description: 'A tee or cap of your choice, coffee and a few, bespoke foiling bits. £50, in one box.',
+      link: '/hamper', pinned: true,
+    }].filter(c => c.show);
+
     function renderLatest(items) {
-      const latest = items.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+      const rest = items.filter(it => !it.pinned).sort((a, b) => b.date.localeCompare(a.date));
+      const latest = PINNED_CARDS.concat(rest).slice(0, 3);
       document.getElementById('latestEpisodes').innerHTML = latest.map(it => `
         <a class="ep-card" href="${escapeHtml(it.link)}">
           <div class="ep-card-media">

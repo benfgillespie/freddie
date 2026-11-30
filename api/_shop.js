@@ -10,13 +10,85 @@
 
 // When the stock counts below were last checked. Online orders after this time are taken off
 // them automatically (see _stock.js), so set it to now whenever you change any counts.
-export const STOCK_COUNTED_AT = '2026-10-30T12:18:56Z';
+export const STOCK_COUNTED_AT = '2026-11-30T12:00:00Z';
 
 export const PRODUCTS = [
+  // ── New hamper-only products ─────────────────────────────────────────────
+  {
+    id: 'gfp-uhaul-tee',
+    name: 'Uhaul Truck tee',
+    price: 3000,
+    hamperOnly: true,
+    images: ['/img/shop/hamper-uhaul-tee-white-front.jpg', '/img/shop/hamper-uhaul-tee-black-front.jpg', '/img/shop/hamper-uhaul-tee-white-back.jpg', '/img/shop/hamper-uhaul-tee-black-back.jpg'],
+    description: 'The Uhaul Truck tee.',
+    fit: 'Regular',
+    options: { Size: ['M', 'L', 'XL'], Colour: ['Off White', 'Black'] },
+    colourPhotos: { 'Off White': '/img/shop/hamper-uhaul-tee-white-front.jpg', 'Black': '/img/shop/hamper-uhaul-tee-black-front.jpg' },
+    stock: { 'M|Off White': 2, 'L|Off White': 4, 'XL|Off White': 4, 'M|Black': 2, 'L|Black': 4, 'XL|Black': 4 },
+  },
+  {
+    id: 'gfp-nwa-tee',
+    name: 'NWA tee',
+    price: 3500,
+    hamperOnly: true,
+    images: ['/img/shop/hamper-nwa-tee-coal-front.jpg', '/img/shop/hamper-nwa-tee-eucalyptus-front.jpg', '/img/shop/hamper-nwa-tee-coal-back.jpg', '/img/shop/hamper-nwa-tee-eucalyptus-back.jpg'],
+    description: 'The NWA tee.',
+    fit: 'Regular',
+    options: { Size: ['M', 'L', 'XL'], Colour: ['Faded Coal', 'Faded Eucalyptus'] },
+    colourPhotos: { 'Faded Coal': '/img/shop/hamper-nwa-tee-coal-front.jpg', 'Faded Eucalyptus': '/img/shop/hamper-nwa-tee-eucalyptus-front.jpg' },
+    stock: { 'M|Faded Coal': 2, 'L|Faded Coal': 3, 'XL|Faded Coal': 4, 'M|Faded Eucalyptus': 1, 'L|Faded Eucalyptus': 1, 'XL|Faded Eucalyptus': 2 },
+  },
+  {
+    id: 'gfp-secret-spot-tee',
+    name: 'Secret Spot tee',
+    price: 3000,
+    hamperOnly: true,
+    images: ['/img/shop/hamper-secret-spot-tee-burgundy-front.jpg', '/img/shop/hamper-secret-spot-tee-navy-front.jpg', '/img/shop/hamper-secret-spot-tee-burgundy-back.jpg', '/img/shop/hamper-secret-spot-tee-navy-back.jpg'],
+    description: 'The Secret Spot tee.',
+    fit: 'Regular',
+    options: { Size: ['M', 'L', 'XL'], Colour: ['Faded Burgundy', 'Faded Navy'] },
+    colourPhotos: { 'Faded Burgundy': '/img/shop/hamper-secret-spot-tee-burgundy-front.jpg', 'Faded Navy': '/img/shop/hamper-secret-spot-tee-navy-front.jpg' },
+    stock: { 'M|Faded Burgundy': 3, 'L|Faded Burgundy': 4, 'XL|Faded Burgundy': 4, 'M|Faded Navy': 2, 'L|Faded Navy': 2, 'XL|Faded Navy': 4 },
+  },
+  {
+    id: 'gfp-logo-tee-new',
+    name: 'GFP logo tee',
+    price: 2500,
+    hamperOnly: true,
+    images: ['/img/shop/hamper-logo-tee-black-front.jpg', '/img/shop/hamper-logo-tee-black-back.jpg'],
+    description: 'The GFP logo tee.',
+    fit: 'Regular',
+    options: { Size: ['M', 'L', 'XL'] },
+    stock: { M: 3, L: 3, XL: 2 },
+  },
+  {
+    id: 'gfp-generic-foiling-cap',
+    name: 'Generic Foiling cap',
+    price: 2500,
+    hamperOnly: true,
+    images: ['/img/shop/hamper-gf-cap-wine-front.jpg', '/img/shop/hamper-gf-cap-navywhite-front.jpg', '/img/shop/hamper-gf-cap-greenblue-front.jpg', '/img/shop/hamper-gf-cap-navyyellow-front.jpg', '/img/shop/hamper-gf-cap-black-front.jpg'],
+    description: 'The Generic Foiling 5-panel camp cap.',
+    options: { Colour: ['Wine & Black', 'Navy & White', 'Grey, Blue & Green', 'Navy & Yellow', 'Black'] },
+    colourPhotos: { 'Wine & Black': '/img/shop/hamper-gf-cap-wine-front.jpg', 'Navy & White': '/img/shop/hamper-gf-cap-navywhite-front.jpg', 'Grey, Blue & Green': '/img/shop/hamper-gf-cap-greenblue-front.jpg', 'Navy & Yellow': '/img/shop/hamper-gf-cap-navyyellow-front.jpg', 'Black': '/img/shop/hamper-gf-cap-black-front.jpg' },
+    stock: { 'Wine & Black': 2, 'Navy & White': 2, 'Grey, Blue & Green': 3, 'Navy & Yellow': 3, 'Black': 3 },
+  },
+  {
+    id: 'gfp-podcast-cap',
+    name: 'GFP Podcast cap',
+    price: 2500,
+    hamperOnly: true,
+    images: ['/img/shop/hamper-podcast-cap-wine-front.jpg', '/img/shop/hamper-podcast-cap-navywhite-front.jpg', '/img/shop/hamper-podcast-cap-greenblue-front.jpg', '/img/shop/hamper-podcast-cap-navyyellow-front.jpg', '/img/shop/hamper-podcast-cap-black-front.jpg'],
+    description: 'The GFP Podcast 5-panel camp cap.',
+    options: { Colour: ['Wine & Black', 'Navy & White', 'Grey, Blue & Green', 'Navy & Yellow', 'Black'] },
+    colourPhotos: { 'Wine & Black': '/img/shop/hamper-podcast-cap-wine-front.jpg', 'Navy & White': '/img/shop/hamper-podcast-cap-navywhite-front.jpg', 'Grey, Blue & Green': '/img/shop/hamper-podcast-cap-greenblue-front.jpg', 'Navy & Yellow': '/img/shop/hamper-podcast-cap-navyyellow-front.jpg', 'Black': '/img/shop/hamper-podcast-cap-black-front.jpg' },
+    stock: { 'Wine & Black': 3, 'Navy & White': 3, 'Grey, Blue & Green': 3, 'Navy & Yellow': 3, 'Black': 3 },
+  },
+  // ── Existing products ────────────────────────────────────────────────────
   {
     id: 'gfp-mens-logo-tee',
     name: 'Mens GFP logo tee',
     price: 2500,
+    hamperExtra: true, // can also be added to the Christmas hamper as an extra
     images: ['/img/shop/gfp-tee-blue.webp', '/img/shop/gfp-tee-black.webp', '/img/shop/worn-blue-tee.webp', '/img/shop/worn-recording.jpg', '/img/shop/worn-dinner.jpg',
       '/img/shop/worn-truck.jpg', '/img/shop/worn-flitelab.jpg', '/img/shop/worn-reading.jpg', '/img/shop/worn-awsi-chat.jpg', '/img/shop/size-guide.jpg'],
     description: 'Represent the spirit of GFP everywhere you go with the simple logo tee.',
@@ -29,6 +101,7 @@ export const PRODUCTS = [
     id: 'gfp-wang-lordz-tee',
     name: 'Mens Wang Lordz logo tee',
     price: 2500,
+    hamperExtra: true, // can also be added to the Christmas hamper as an extra
     images: ['/img/shop/wang-lordz-black.webp', '/img/shop/wang-lordz-blue.webp', '/img/shop/wang-lordz-lilac.webp', '/img/shop/worn-awsi-chat.jpg',
       '/img/shop/worn-reading.jpg', '/img/shop/worn-flitelab.jpg', '/img/shop/worn-truck.jpg', '/img/shop/worn-dinner.jpg', '/img/shop/worn-recording.jpg', '/img/shop/size-guide.jpg'],
     description: 'Represent the spirit of the Wang Lordz everywhere you go with the simple logo tee.',
@@ -45,7 +118,7 @@ export const PRODUCTS = [
     description: 'Just in time for Christmas – the best present a foiler could ever hope for! Our first range of headwear – simple, subtle, stylish….. how could you resist?!',
     options: { Colour: ['Chocolate', 'Charcoal', 'Navy', 'Burgundy'] },
     colourPhotos: { Chocolate: '/img/shop-beanie.jpg', Charcoal: '/img/shop/beanie-4.jpg', Navy: '/img/shop/beanie-1.jpg', Burgundy: '/img/shop/beanie-3.jpg' },
-    stock: { Chocolate: 2, Charcoal: 1, Navy: 1 },
+    stock: { Chocolate: 2, Charcoal: 1, Navy: 1, Burgundy: 0 },
   },
   {
     id: 'gfp-womens-logo-tee',
@@ -61,14 +134,14 @@ export const PRODUCTS = [
 
 // Postage per order, in pence. "small" is up to 2 items, "large" is 3 or more.
 export const SHIPPING = [
-  { id: 'uk', label: 'UK', small: 350, large: 500, countries: ['GB'] },
+  { id: 'uk', label: 'UK', small: 400, large: 400, countries: ['GB'] },
   {
-    id: 'europe', label: 'Europe', small: 1200, large: 1500,
+    id: 'europe', label: 'Europe', small: 1500, large: 1500,
     countries: ['IE', 'FR', 'DE', 'ES', 'PT', 'IT', 'NL', 'BE', 'LU', 'AT', 'CH', 'DK', 'SE', 'NO', 'FI', 'IS',
       'PL', 'CZ', 'SK', 'HU', 'SI', 'HR', 'GR', 'CY', 'MT', 'EE', 'LV', 'LT', 'RO', 'BG', 'MC', 'GI'],
   },
-  { id: 'usa', label: 'USA', small: 1200, large: 1500, countries: ['US'] },
-  { id: 'aus-nz', label: 'Australia / New Zealand', small: 1500, large: 1800, countries: ['AU', 'NZ'] },
+  { id: 'usa', label: 'USA', small: 2500, large: 2500, countries: ['US'] },
+  { id: 'aus-nz', label: 'Australia / New Zealand', small: 3000, large: 3000, countries: ['AU', 'NZ'] },
 ];
 
 export const variantKey = (product, choice) =>

@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="/img/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <title>Christmas Hamper | The Generic Foiling Podcast</title>
+  <meta name="description" content="The GFP Christmas Hamper — £50. GFP merch, artisan coffee, and more. The perfect gift for a foiler.">
+  <link rel="canonical" href="https://genericfoilingpod.com/hamper">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Generic Foiling Podcast">
+  <meta property="og:title" content="Christmas Hamper | The Generic Foiling Podcast">
+  <meta property="og:description" content="£50. Clothing of your choice, GFP Signature Blend coffee, custom keyring, earplugs, air freshener, stickers.">
+  <meta property="og:url" content="https://genericfoilingpod.com/hamper">
+  <meta property="og:image" content="https://genericfoilingpod.com/img/shop/hamper-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gfp.css?v=22">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9ZZ6R32H7"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P9ZZ6R32H7');</script>
+  <style>
+    /* ── Hamper page ───────────────────────────────────────────────────────── */
+
+    /* Photo collage (left panel) */
+    .photo-collage { position: relative; height: 100%; background: #0b0b0c; }
+    .collage-slide {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 30%; display: block;
+      opacity: 0; transition: opacity 1.2s ease;
+    }
+    .collage-slide.active { opacity: 1; }
+    .collage-dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 7px; z-index: 2; }
+    .collage-dot {
+      width: 9px; height: 9px; border-radius: 50%; padding: 0; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.75); background: rgba(0,0,0,.35);
+    }
+    .collage-dot.active { background: var(--gold); border-color: var(--gold); }
+
+    /* Intro spiel above the ordering section */
+    .hamper-intro {
+      text-align: center; border-bottom: 1px solid var(--border-1);
+      min-height: 470px; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 52px;
+      background: linear-gradient(rgba(11,11,12,.1) 0%, rgba(11,11,12,.55) 55%, rgba(11,11,12,.9) 100%), url('/img/shop/hamper-banner.jpg') center 40% / cover no-repeat;
+    }
+    .hamper-intro .wrap { width: 100%; }
+    .hamper-intro h1 { text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+    .hamper-intro p { color: #e6e3da !important; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+    .hamper-intro h1 {
+      font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
+      font-size: 44px; line-height: 1.05; letter-spacing: .01em; margin-bottom: 14px;
+    }
+    .hamper-intro h1 span { color: var(--gold); }
+    .hamper-intro p { max-width: 560px; margin: 0 auto; font-size: 17px; color: var(--text-secondary); line-height: 1.55; }
+
+    /* "Included in the hamper" at the bottom */
+    .hamper-included { padding: 56px 0 64px; }
+    .hamper-included h2 {
+      font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
+      font-size: 30px; letter-spacing: .01em; margin-bottom: 24px; text-align: center;
+    }
+    .inc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 1100px; margin: 0 auto; }
+    @media (min-width: 900px) { .inc-grid { grid-template-columns: repeat(3, 1fr); max-width: 980px; } }
+    @media (max-width: 480px) { .inc-grid { grid-template-columns: 1fr; } }
+    .inc-item { border: 1px solid var(--border-1); background: #0f0f0e; overflow: hidden; }
+    .inc-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; cursor: zoom-in; }
+    .inc-item-body { padding: 14px 16px 16px; }
+    .inc-item h3 { font-size: 16px; text-transform: uppercase; letter-spacing: .03em; color: var(--gold); margin-bottom: 4px; }
+    .inc-item p { font-size: 14px; color: var(--text-secondary); line-height: 1.45; margin: 0; }
+    .inc-item.no-photo .inc-item-body { padding: 22px 16px; }
+    /* ── Two-column ordering layout ────────────────────────────────────────── */
+    .hamper-order { border-bottom: 1px solid var(--border-1); }
+    .order-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 48px;
+      align-items: start;
+      padding: 44px 0 64px;
+    }
+    .order-col-photo {
+      position: sticky;
+      top: 90px;
+      height: min(calc(100vh - 120px), 780px);
+      overflow: hidden;
+      border: 1px solid var(--border-1);
+    }
+    .order-col-form {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    #extrasStep, #oSummary { scroll-margin-top: 96px; }
+
+    /* Step header */
+    .o-step-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-1);
+    }
+    .o-step-left { display: flex; align-items: center; gap: 10px; }
+    .o-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 32px; color: var(--gold); line-height: 1;
+    }
+    .o-step-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 19px; font-weight: 700;
+      letter-spacing: .05em; text-transform: uppercase;
+    }
+    .o-step-tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap; margin-top: 6px;
+    }
+
+    /* ── Item picker ─── */
+    .i-cat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--text-muted-1);
+      margin: 16px 0 10px;
+    }
+    .i-cat-label:first-child { margin-top: 0; }
+    .i-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+    }
+    .i-card {
+      background: #111110;
+      border: 2px solid var(--border-1);
+      cursor: pointer;
+      transition: border-color .15s;
+      position: relative;
+    }
+    .i-card:hover { border-color: var(--border-3); }
+    .i-card.focused { border-color: var(--gold); }
+    .i-card.sold-out { opacity: .4; cursor: not-allowed; }
+    .i-card-img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #1a1a18; }
+    .i-card-body { padding: 8px 10px; }
+    .i-card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: .03em; text-transform: uppercase;
+      line-height: 1.25; margin-bottom: 2px;
+    }
+    .i-card.focused .i-card-name { color: var(--gold); }
+    .i-card-price { font-size: 11px; color: var(--text-muted-1); }
+
+    /* Item options (opens below focused card) */
+    .i-opts {
+      background: #0f0f0e;
+      border: 1px solid var(--border-3);
+      padding: 18px 20px;
+      margin-top: 14px;
+    }
+    .i-opts-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .04em;
+      margin-bottom: 14px;
+    }
+    .opt-grp { margin-bottom: 14px; }
+    .opt-grp:last-child { margin-bottom: 0; }
+    .opt-grp-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-secondary); margin-bottom: 8px;
+    }
+    .opt-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+    .opt-btn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: .03em; text-transform: uppercase;
+      padding: 7px 13px;
+      background: transparent; border: 1.5px solid var(--border-3);
+      color: var(--text); cursor: pointer;
+      transition: border-color .1s, background .1s;
+    }
+    .opt-btn:hover { border-color: var(--gold); }
+    .opt-btn.sel { background: var(--gold); color: #0B0B0C; border-color: var(--gold); }
+    .opt-btn.na { opacity: .28; cursor: not-allowed; text-decoration: line-through; }
+    .col-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+    .col-tile { background: #0f0f0e; border: 2px solid var(--border-1); padding: 0; cursor: pointer; color: var(--text); text-align: center; }
+    .col-tile img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #1a1a18; display: block; }
+    .col-tile span { display: block; font: 600 11px 'Barlow Condensed', sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 6px 4px; line-height: 1.15; }
+    .col-tile:hover { border-color: var(--gold); }
+    .col-tile.sel { border-color: var(--gold); }
+    .col-tile.sel span { background: var(--gold); color: #0B0B0C; }
+    .col-tile.na { opacity: .35; cursor: not-allowed; }
+    .opts-colour-img { margin-top: 12px; max-height: 120px; width: auto; border: 1px solid var(--border-1); }
+
+    /* ── Selected item card ── */
+    .sel-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #111110;
+      border: 1.5px solid var(--gold);
+      padding: 12px 14px;
+    }
+    .sel-card-thumb {
+      width: 60px; height: 60px;
+      object-fit: contain; background: #1a1a18; flex-shrink: 0;
+      background: #1a1a18;
+    }
+    .sel-card-info { flex: 1; min-width: 0; }
+    .sel-card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px; font-weight: 700;
+      letter-spacing: .04em; text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .sel-card-variant { font-size: 13px; color: var(--text-secondary); }
+    .sel-card-change {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      color: var(--gold); background: none; border: none;
+      cursor: pointer; padding: 0; flex-shrink: 0;
+    }
+    .sel-card-change:hover { text-decoration: underline; }
+
+    /* ── Extra category buttons ── */
+    .o-extra-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .extra-cat-btn {
+      display: flex; align-items: center; gap: 14px; text-align: left;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 700; line-height: 1.1;
+      letter-spacing: .04em; text-transform: uppercase;
+      padding: 12px 14px;
+      background: #131311; border: 2px solid var(--gold);
+      color: var(--text); cursor: pointer;
+      box-shadow: 4px 4px 0 #000;
+      transition: transform .1s, box-shadow .1s, background .15s;
+    }
+    .extra-cat-btn img { width: 64px; height: 80px; object-fit: contain; background: #1a1a18; flex-shrink: 0; }
+    .extra-cat-btn .cat-txt { display: block; }
+    .extra-cat-btn .cat-plus { color: var(--gold); margin-right: 4px; }
+    .extra-cat-btn .cat-pr { display: block; margin-top: 5px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--gold); }
+    .extra-cat-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #000; background: #1b1a14; }
+    .extra-cat-btn.open { background: var(--gold); color: #0B0B0C; }
+    .extra-cat-btn.open .cat-plus, .extra-cat-btn.open .cat-pr { color: #0B0B0C; }
+    .extras-lead { font-size: 16px; color: var(--text-secondary); line-height: 1.45; margin: -6px 0 18px; }
+    .extras-lead b { color: var(--gold); }
+    @media (max-width: 520px) { .o-extra-cats { grid-template-columns: 1fr; } }
+
+    /* Extra picker panel */
+    .o-extra-picker {
+      background: #0f0f0e;
+      border: 1px solid var(--border-3);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .ex-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ex-pick-card {
+      background: #1a1a18;
+      border: 1.5px solid transparent;
+      cursor: pointer; transition: border-color .15s;
+    }
+    .ex-pick-card:hover { border-color: var(--border-3); }
+    .ex-pick-card.focused { border-color: var(--gold); }
+    .ex-pick-card.sold-out { opacity: .4; cursor: not-allowed; }
+    .ex-pick-img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #1a1a18; }
+    .ex-pick-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .03em;
+      padding: 5px 6px; line-height: 1.2;
+    }
+    .ex-pick-card.focused .ex-pick-name { color: var(--gold); }
+    .ex-add-to {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      padding: 10px 20px; border: none;
+      background: var(--gold); color: #0B0B0C;
+      cursor: pointer; margin-top: 14px;
+      transition: opacity .1s;
+    }
+    .ex-add-to:disabled { opacity: .35; cursor: not-allowed; }
+
+    /* Extras list (added items) */
+    .extra-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--border-1);
+    }
+    .extra-row:first-child { border-top: 1px solid var(--border-1); }
+    .ex-row-thumb {
+      width: 46px; height: 46px; object-fit: contain; background: #1a1a18;
+      flex-shrink: 0; background: #1a1a18;
+    }
+    .ex-row-info { flex: 1; min-width: 0; }
+    .ex-row-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .03em; text-transform: uppercase; margin-bottom: 1px;
+    }
+    .ex-row-variant { font-size: 12px; color: var(--text-secondary); }
+    .ex-row-qty { display: flex; align-items: center; gap: 8px; }
+    .ex-qty-btn {
+      width: 26px; height: 26px; background: none;
+      border: 1px solid var(--border-3); color: var(--text);
+      font-size: 15px; cursor: pointer; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ex-qty-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .ex-row-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px; font-weight: 700; color: var(--gold);
+      min-width: 44px; text-align: right;
+    }
+    .ex-row-remove {
+      background: none; border: none; color: var(--text-muted-2);
+      cursor: pointer; font-size: 18px; padding: 0;
+    }
+    .ex-row-remove:hover { color: #c0392b; }
+
+    /* ── Order summary ── */
+    .o-summary {
+      background: #111110;
+      border: 1px solid var(--border-1);
+      padding: 24px 26px;
+    }
+    .sum-line {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 8px; padding: 10px 0;
+      border-bottom: 1px solid var(--border-2);
+      font-size: 15px;
+    }
+    .sum-line-label { flex: 1; }
+    .sum-line-sub { font-size: 12px; color: var(--text-secondary); display: block; margin-top: 2px; }
+    .sum-extra-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 0 7px 12px;
+      border-bottom: 1px solid var(--border-2);
+      font-size: 13px; color: var(--text-secondary);
+    }
+    .sum-remove {
+      background: none; border: none; color: var(--text-muted-2);
+      cursor: pointer; font-size: 15px; padding: 0 0 0 8px;
+    }
+    .sum-remove:hover { color: #c0392b; }
+    .sum-total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0 20px; border-top: 1px solid var(--border-1); margin-top: 6px;
+    }
+    .sum-total-lbl {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; font-weight: 700;
+      letter-spacing: .05em; text-transform: uppercase;
+    }
+    .sum-total-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px; font-weight: 700; color: var(--gold);
+    }
+    .sum-sel-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-secondary);
+      display: block; margin-bottom: 8px;
+    }
+    .sum-sel {
+      width: 100%; background: #0f0f0e;
+      border: 1.5px solid var(--border-3); color: var(--text);
+      font-family: 'Barlow', sans-serif; font-size: 15px;
+      padding: 10px 14px; margin-bottom: 16px;
+      appearance: none; -webkit-appearance: none; cursor: pointer;
+    }
+    .sum-sel:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .sum-pay-btn {
+      display: block; width: 100%;
+      background: var(--gold); color: #0B0B0C;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px; font-weight: 700;
+      letter-spacing: .05em; text-transform: uppercase;
+      padding: 16px 24px; border: none;
+      box-shadow: 4px 4px 0 #000; cursor: pointer;
+      transition: transform .1s, box-shadow .1s;
+    }
+    .sum-pay-btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #000; }
+    .sum-pay-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 #000; }
+    .s-no-item {
+      font-size: 14px; color: var(--text-secondary);
+      text-align: center; padding: 24px;
+      border: 1px dashed var(--border-3);
+    }
+    .s-msg { font-size: 13px; color: var(--text-secondary); margin-top: 11px; min-height: 1.4em; }
+    .s-msg.err { color: #e74c3c; }
+    .s-fine { font-size: 12px; color: var(--text-muted-2); margin-top: 10px; }
+    .s-fine a { color: var(--text-secondary); text-decoration: underline; }
+
+    .o-summary[hidden] { display: none; }
+    .prod-view { position: absolute; inset: 0; display: flex; flex-direction: column; background: #111110; z-index: 3; }
+    .prod-view[hidden] { display: none; }
+    .prod-main { position: relative; flex: 1; min-height: 0; background: #1a1a18; cursor: zoom-in; display: flex; align-items: center; justify-content: center; }
+    .prod-main img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+    .prod-cap { padding: 12px 16px 8px; font: 700 18px 'Barlow Condensed', sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+    .prod-cap span { color: var(--gold); }
+    .left-toggle {
+      position: absolute; top: 12px; left: 12px; z-index: 5;
+      background: rgba(0,0,0,.72); color: #fff; border: 1.5px solid var(--gold);
+      font: 700 13px 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+      padding: 8px 12px; cursor: pointer;
+    }
+    .left-toggle:hover { background: var(--gold); color: #0B0B0C; }
+    .left-toggle[hidden] { display: none; }
+    .prod-thumbs { display: flex; gap: 6px; padding: 0 12px 12px; overflow-x: auto; }
+    .prod-thumb { flex: 0 0 auto; width: 58px; height: 72px; padding: 0; background: #1a1a18; border: 2px solid var(--border-1); cursor: pointer; }
+    .prod-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .prod-thumb:hover { border-color: var(--border-3); }
+    .prod-thumb.sel { border-color: var(--gold); }
+    @media (max-width: 820px) { .prod-thumb { width: 46px; height: 58px; } .prod-cap { font-size: 16px; padding: 8px 12px 6px; } }
+    .collage-slide-wrap { cursor: zoom-in; }
+    .photo-collage { cursor: zoom-in; }
+    .collage-zoom-hint {
+      position: absolute; right: 12px; top: 12px; z-index: 2; pointer-events: none;
+      background: rgba(0,0,0,.55); color: #fff; font: 600 12px 'Barlow Condensed', sans-serif;
+      letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px;
+    }
+
+    #goBasket { background: transparent; color: var(--text); border: 2px solid var(--border-3); box-shadow: none; font-size: 16px; padding: 13px 24px; }
+    #goBasket:hover { border-color: var(--gold); color: var(--gold); transform: none; box-shadow: none; }
+    .go-basket { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border-1); }
+    .run-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 0 14px; }
+    .run-total span { font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--text-secondary); }
+    .run-total strong { font: 700 30px 'Barlow Condensed', sans-serif; color: var(--gold); }
+    .run-total small { display: block; font: 500 12px 'Barlow', sans-serif; letter-spacing: 0; text-transform: none; color: var(--text-muted-1); margin-top: 2px; }
+    .go-basket-note { font-size: 13px; color: var(--text-secondary); text-align: center; margin-top: 10px; }
+
+    /* "Are you sure?" pop-up */
+    .nudge { position: fixed; inset: 0; z-index: 350; background: rgba(0,0,0,.78); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .nudge.open { opacity: 1; pointer-events: auto; }
+    .nudge-box { background: #101010; border: 1px solid var(--gold); width: min(520px, 100%); padding: 34px 30px 26px; text-align: center; transform: translateY(14px); transition: transform .25s; box-shadow: 0 8px 0 #000; }
+    .nudge.open .nudge-box { transform: none; }
+    .nudge-eyebrow { font: 700 12px 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .nudge-box h2 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(24px, 5vw, 32px); line-height: 1.08; margin-bottom: 12px; }
+    .nudge-box p { color: var(--text-secondary); font-size: 17px; line-height: 1.45; margin: 0 0 22px; }
+    .nudge-box p b { color: var(--gold); }
+    .nudge-box { max-height: calc(100vh - 40px); overflow-y: auto; }
+    .nudge-add-label { font: 700 12px 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 10px; }
+    .nudge-add { text-align: left; margin-bottom: 20px; }
+    .nudge-add .o-extra-cats { margin-bottom: 14px; }
+    .nudge-add #extrasList:empty { display: none; }
+    .nudge-no-old { background: none; border: 0; color: var(--text-muted-1); font: 500 14px 'Barlow', sans-serif; cursor: pointer; text-decoration: underline; padding: 10px 6px 0; }
+    .nudge-no:hover { color: #fff; }
+
+    /* Zoomable photos */
+    .lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lb-stage { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .lb-img { max-width: 92vw; max-height: 88vh; object-fit: contain; cursor: zoom-in; transition: transform .2s ease; user-select: none; -webkit-user-drag: none; }
+    .lightbox.zoomed .lb-img { transform: scale(2.2); cursor: zoom-out; }
+    .lb-close, .lb-nav { position: absolute; z-index: 2; background: rgba(0,0,0,.55); color: #fff; border: 1px solid rgba(255,255,255,.4); width: 46px; height: 46px; font-size: 28px; line-height: 1; cursor: pointer; }
+    .lb-close:hover, .lb-nav:hover { border-color: var(--gold); color: var(--gold); }
+    .lb-close { top: 16px; right: 16px; }
+    .lb-nav { top: 50%; transform: translateY(-50%); }
+    .lb-prev { left: 16px; } .lb-next { right: 16px; }
+    .lb-hint { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.7); font: 600 13px 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
+
+    @media (max-width: 820px) {
+      .order-cols { grid-template-columns: 1fr; gap: 28px; padding: 24px 0 48px; }
+      .order-col-photo { position: relative; height: 340px; top: auto; }
+      .hamper-intro { min-height: 340px; padding: 0 0 36px; }
+      .hamper-intro h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/img/gfp-icon.png" alt="Generic Foiling Podcast icon" width="38" height="42">
+        <span class="brand-word">Generic<br>Foiling Podcast</span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="/episodes.html">Episodes</a>
+        <a href="/newsletter.html">Newsletter</a>
+        <a href="/blog.html">Blog</a>
+        <a href="/about.html">About Us</a>
+        <a href="/shop.html">Shop</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn-gold" href="https://open.spotify.com/show/7wBQo7HwIbwXE8NncFk25z" target="_blank" rel="noopener">Listen Now</a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-controls="mainNav">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Intro spiel -->
+    <section class="hamper-intro">
+      <div class="wrap">
+        <h1>The not-so-Christmassy <span>Christmas hamper</span></h1>
+        <p>No tinsel, no mince pies, no reindeer. Just a tee or a cap of your choice, proper coffee and a few, bespoke foiling bits, in one box, for £50.</p>
+      </div>
+    </section>
+
+    <!-- Two-column ordering section -->
+    <section class="hamper-order" id="pick">
+      <div class="wrap">
+      <div class="order-cols">
+
+        <!-- Left: photo collage -->
+        <div class="order-col-photo">
+          <div class="photo-collage" id="crewSlides" title="Click to zoom in">
+            <span class="collage-zoom-hint">Click to zoom</span>
+            <img class="collage-slide active" src="/img/shop/hamper-full.jpg?v=2" alt="The full hamper: coffee, a GFP tee, a cap, stickers, keyrings, earplug holder and air freshener" style="object-position:center 40%">
+            <img class="collage-slide" data-src="/img/shop/hamper-crew-1.jpg" alt="The crew in the GFP tees" width="1125" height="1500">
+            <img class="collage-slide" data-src="/img/shop/hamper-crew-2.jpg" alt="Wearing the black Uhaul tee" width="1125" height="1500">
+            <img class="collage-slide" data-src="/img/shop/hamper-crew-3.jpg" alt="Wearing the sand GFP tee" width="1125" height="1500">
+            <img class="collage-slide" data-src="/img/shop/hamper-crew-4.jpg" alt="The U-Foil truck on the back of the tee" width="1125" height="1500">
+            <img class="collage-slide" data-src="/img/shop/hamper-crew-5.jpg" alt="Wearing the blue GFP tee" width="1125" height="1500">
+            <img class="collage-slide" data-src="/img/shop/hamper-crew-6.jpg" alt="The Generic Foiling Podcast cap" width="1125" height="1500">
+            <img class="collage-slide" data-src="/img/shop/hamper-crew-7.jpg" alt="Back of the U-Foil tee" width="1125" height="1500">
+            <div class="collage-dots" id="crewDots"></div>
+          </div>
+          <button type="button" class="left-toggle" id="toPick" hidden>&larr; Back to your pick</button>
+          <div class="prod-view" id="prodView" hidden>
+            <button type="button" class="left-toggle" id="toCrew">See the crew in the tees</button>
+            <div class="prod-main" id="prodMain" title="Click to zoom in"><img id="prodImg" alt=""><span class="collage-zoom-hint">Click to zoom</span></div>
+            <div class="prod-cap" id="prodCap"></div>
+            <div class="prod-thumbs" id="prodThumbs"></div>
+          </div>
+        </div>
+
+        <!-- Right: ordering form -->
+        <div class="order-col-form">
+
+          <!-- 01 Choose item -->
+          <div>
+            <div class="o-step-hd">
+              <div class="o-step-left">
+                <span class="o-num">01</span>
+                <span class="o-step-name">Choose your included item</span>
+              </div>
+              <span class="o-step-tag">Free with the hamper</span>
+            </div>
+            <div id="itemArea"><p style="color:var(--text-secondary);font-size:14px;">Loading&hellip;</p></div>
+          </div>
+
+          <!-- 02 Add extras -->
+          <div id="extrasStep">
+            <div class="o-step-hd">
+              <div class="o-step-left">
+                <span class="o-num">02</span>
+                <span class="o-step-name">Add more, save £5 on each</span>
+              </div>
+              <span class="o-step-tag">Optional</span>
+            </div>
+            <p class="extras-lead">Fancy another? Add as many tees and caps as you like, and <b>each one is £5 off</b> when you buy it with a hamper.</p>
+            <div class="o-extra-cats" id="extraCats"></div>
+            <div id="extraPickerArea" hidden></div>
+            <div id="extrasList"></div>
+            <div class="go-basket" id="goBasketWrap" hidden>
+              <div class="run-total"><span>Your total so far<small id="runTotalSub">Postage is added at the next step</small></span><strong id="runTotal">£50</strong></div>
+              <button type="button" class="sum-pay-btn" id="goBasket">Go to basket and pay</button>
+              <p class="go-basket-note">Happy with that? Head to the basket.</p>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="o-summary" id="oSummary" hidden>
+            <div class="s-no-item" id="sNoItem">↑ Pick your clothing item above to continue.</div>
+            <div id="sContent" hidden>
+              <div id="sRows"></div>
+              <div id="sExtrasSection"></div>
+              <div class="sum-line">
+                <span class="sum-line-label">Postage</span>
+                <span id="sPostage">—</span>
+              </div>
+              <div class="sum-total-row">
+                <span class="sum-total-lbl">Total</span>
+                <span class="sum-total-val" id="sTotal">£50</span>
+              </div>
+              <label class="sum-sel-label" for="regionSel">Posting to</label>
+              <select class="sum-sel" id="regionSel"></select>
+              <button class="sum-pay-btn" id="checkoutBtn">Pay by card, Apple Pay or Google Pay</button>
+              <p class="s-msg" id="checkoutMsg" aria-live="polite"></p>
+              <p class="s-fine">Secure payment by Stripe. See our <a href="/shop-terms.html">shop terms &amp; returns</a>.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Included in the hamper -->
+    <section class="hamper-included">
+      <div class="wrap">
+        <h2>Included in the hamper</h2>
+        <div class="inc-grid">
+          <div class="inc-item"><img src="/img/shop/hamper-crew-6.jpg" alt="Wearing a GFP tee and cap" loading="lazy" style="object-position:center 28%"><div class="inc-item-body"><h3>A tee or a cap</h3><p>Your pick from the range above, in your size and colour.</p></div></div>
+          <div class="inc-item"><img src="/img/shop/hamper-coffee-outdoor.jpg" alt="GFP Signature Blend coffee" loading="lazy"><div class="inc-item-body"><h3>GFP Signature Blend coffee</h3><p>200g of great tasting artisan coffee beans, with a GFP twist.</p></div></div>
+          <div class="inc-item"><img src="/img/shop/hamper-inc-keyring.jpg?v=2" alt="Custom GFP keyrings" loading="lazy"><div class="inc-item-body"><h3>Custom keyring</h3><p>Made for the hamper.</p></div></div>
+          <div class="inc-item"><img src="/img/shop/hamper-inc-holder.jpg" alt="The custom GFP earplug holder" loading="lazy"><div class="inc-item-body"><h3>Earplugs</h3><p>In a custom GFP holder, for your loved one to drown out the sound of our podcast as you listen. Use the holder for your nuts &lsquo;n&rsquo; bolts once you&rsquo;re done with them!</p></div></div>
+          <div class="inc-item"><img src="/img/shop/hamper-inc-airfreshener.jpg" alt="The custom black heart-shaped GFP air freshener" loading="lazy" style="object-position:center 55%"><div class="inc-item-body"><h3>Air freshener</h3><p>Black, heart-shaped to signify Freddie&rsquo;s love of foiling.</p></div></div>
+          <div class="inc-item"><img src="/img/shop/hamper-inc-stickers.jpg?v=2" alt="GFP stickers: Tinger Blaster, the GFP logo and Wang Lordz" loading="lazy" style="object-fit:contain;background:#1a1a18"><div class="inc-item-body"><h3>Stickers</h3><p>For the board, the van or the fridge.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer bordered">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/img/gfp-icon.png" alt="Generic Foiling Podcast icon" width="38" height="42">
+          <p>Two mates, multiple mics, and a genuine love of foiling in all its flavours. New episodes most weeks.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="/episodes.html">Episodes</a>
+          <a href="/newsletter.html">Newsletter</a>
+          <a href="/blog.html">Blog</a>
+          <a href="/about.html">About Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Listen On</h4>
+          <a href="https://open.spotify.com/show/7wBQo7HwIbwXE8NncFk25z" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://podcasts.apple.com/us/podcast/the-generic-foiling-podcast/id1637901696" target="_blank" rel="noopener">Apple Podcasts</a>
+          <a href="https://www.youtube.com/@GenericFoilingPodcast" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="/shop.html">Shop</a>
+          <a href="https://www.buymeacoffee.com/gfpodcast" target="_blank" rel="noopener">Buy us a coffee</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <a href="https://www.instagram.com/genericfoilingpodcast/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/@GenericFoilingPodcast" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.facebook.com/genericfoilingpodcast" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <small>&copy; 2026 Generic Foiling Podcast. All rights reserved. <span class="legal-links"><a href="/privacy.html">Privacy</a> &middot; <a href="/shop-terms.html">Shop terms &amp; returns</a></span></small>
+        <span class="wanglordz-link">
+          <img src="/img/wang-lordz.png" alt="Wang Lordz" width="35" height="22">
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thank-you popup -->
+  <div class="order-thanks" id="orderThanks" hidden>
+    <div class="order-thanks-box" role="dialog" aria-modal="true" aria-labelledby="orderThanksTitle">
+      <button type="button" class="order-thanks-close" data-close aria-label="Close">&times;</button>
+      <div class="eyebrow">Order confirmed</div>
+      <h2 id="orderThanksTitle">Cheers! Hamper&rsquo;s coming.</h2>
+      <p>Thanks for supporting the pod. We&rsquo;ll get it packed and shipped ASAP — Stripe will email you a receipt.</p>
+      <p>If you haven&rsquo;t heard from us in 3 days, give us a nudge at <a href="mailto:thegenericfoilingpod@gmail.com">thegenericfoilingpod@gmail.com</a>.</p>
+      <button type="button" class="btn-gold" data-close>Back to the shop</button>
+    </div>
+  </div>
+
+  <div class="nudge" id="nudge" aria-hidden="true">
+    <div class="nudge-box" role="dialog" aria-modal="true" aria-labelledby="nudgeT">
+      <div class="nudge-eyebrow">Hold on a second</div>
+      <h2 id="nudgeT">Are you sure you don&rsquo;t want to add something else as well?!</h2>
+      <p>Do you not want <b>Freddie to go to Maui</b> or something?</p>
+      <div class="nudge-add-label">Add something now</div>
+      <div class="nudge-add" id="nudgeAddArea"></div>
+      <div class="run-total"><span>Your total so far<small>Postage is added at the next step</small></span><strong id="runTotalNudge">£50</strong></div>
+      <button type="button" class="sum-pay-btn" id="nudgeNo">No thanks, I&rsquo;m done</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">&lsaquo;</button>
+    <div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt=""></div>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo">&rsaquo;</button>
+    <div class="lb-hint">Click the photo to zoom in and out</div>
+  </div>
+
+  <script>
+    // ── State ────────────────────────────────────────────────────────────────
+    let products = [], shipping = [];
+    let selId = null;
+    let selChoice = {};
+    let pickerOpen = true;    // false once item fully selected
+    let extraCat = null;      // 'tee' | 'cap' | null
+    let extraFocusId = null;
+    let extraCh = {};
+    const extrasMap = new Map(); // ek -> { product, choice, qty }
+    let basketOpen = false;   // true once they've pressed "Go to basket and pay"
+    let nudgeShown = false;   // the "are you sure?" pop-up shows once per visit
+
+    // ── Utils ────────────────────────────────────────────────────────────────
+    function vk(product, choice) {
+      return Object.keys(product.options || {}).map(n => choice[n] || '').join('|');
+    }
+    function stock(product, choice) {
+      const k = vk(product, choice);
+      return k ? (product.stock[k] || 0) : 0;
+    }
+    function complete(product, choice) {
+      return Object.keys(product.options || {}).every(n => choice[n]);
+    }
+    function fmt(p) { return '£' + (p % 100 ? (p / 100).toFixed(2) : (p / 100).toFixed(0)); }
+    function ek(productId, choice) {
+      const p = products.find(x => x.id === productId);
+      return p ? productId + '||' + vk(p, choice) : null;
+    }
+    function e(id) { return document.getElementById(id); }
+    function variantLabel(product, choice) {
+      return Object.keys(product.options || {}).map(n => choice[n]).filter(Boolean).join(' · ');
+    }
+    function productThumb(p, choice) {
+      if (p.colourPhotos && choice && choice.Colour && p.colourPhotos[choice.Colour]) {
+        return p.colourPhotos[choice.Colour];
+      }
+      return p.images[0];
+    }
+
+    // ── Load ─────────────────────────────────────────────────────────────────
+    async function init() {
+      try {
+        const d = await fetch('/api/hamper-products').then(r => r.json());
+        products = d.products || [];
+        shipping = d.shipping || [];
+      } catch(err) {
+        e('itemArea').innerHTML = '<p style="color:var(--text-secondary)">Couldn\'t load products — try refreshing.</p>';
+        return;
+      }
+      renderItemArea();
+      renderExtraCats();
+      renderRegions();
+      if (location.search.includes('order=thanks')) e('orderThanks').hidden = false;
+    }
+
+    // ── Left panel: show the tee or cap they're looking at, big ──────────────
+    let leftKey = '', leftIdx = 0, leftImgs = [], leftCrew = false;
+    function leftProduct() {
+      if (extraFocusId) { const p = products.find(x => x.id === extraFocusId); if (p) return { p, ch: extraCh }; }
+      if (selId) { const p = products.find(x => x.id === selId); if (p) return { p, ch: selChoice }; }
+      return null;
+    }
+    function renderLeft() {
+      const fp = leftProduct();
+      if (!fp) return;
+      const { p, ch } = fp;
+      e('prodImg').src = leftImgs[leftIdx];
+      e('prodImg').alt = p.name;
+      e('prodCap').innerHTML = p.name + (ch.Colour ? ' <span>&mdash; ' + ch.Colour + '</span>' : '');
+      e('prodThumbs').innerHTML = leftImgs.map((src, i) =>
+        `<button type="button" class="prod-thumb${i === leftIdx ? ' sel' : ''}" onclick="leftPick(${i})"><img src="${src}" alt=""></button>`).join('');
+    }
+    function leftPick(i) { leftIdx = i; renderLeft(); }
+    function updateLeftView() {
+      const v = e('prodView'), crew = e('crewSlides'), toPick = e('toPick');
+      const fp = leftProduct();
+      if (!fp) { leftKey = ''; leftCrew = false; v.hidden = true; crew.hidden = false; toPick.hidden = true; return; }
+      const { p, ch } = fp;
+      const key = p.id + '|' + (ch.Colour || '');
+      if (key !== leftKey) {
+        leftKey = key;
+        leftCrew = false; // looking at something new: show it
+        const want = (p.colourPhotos && ch.Colour && p.colourPhotos[ch.Colour]) || p.images[0];
+        leftImgs = p.images.slice();
+        if (!leftImgs.includes(want)) leftImgs.unshift(want);
+        leftIdx = leftImgs.indexOf(want);
+      }
+      if (leftCrew) { v.hidden = true; crew.hidden = false; toPick.hidden = false; return; }
+      crew.hidden = true; v.hidden = false; toPick.hidden = true;
+      renderLeft();
+    }
+    e('toCrew').addEventListener('click', () => { leftCrew = true; updateLeftView(); });
+    e('toPick').addEventListener('click', () => { leftCrew = false; updateLeftView(); });
+    e('prodMain').addEventListener('click', () => {
+      const fp = leftProduct();
+      if (!fp || !window.gfpLightbox) return;
+      window.gfpLightbox.open(leftImgs.map(src => ({ src, alt: fp.p.name })), leftIdx);
+    });
+
+    // ── Item picker ──────────────────────────────────────────────────────────
+    function renderItemArea() {
+      const area = e('itemArea');
+      if (!pickerOpen && selId) {
+        // Show compact selected card
+        const p = products.find(x => x.id === selId);
+        const lbl = variantLabel(p, selChoice);
+        const thumb = productThumb(p, selChoice);
+        area.innerHTML = `
+          <div class="sel-card">
+            <img class="sel-card-thumb" src="${thumb}" alt="${p.name}">
+            <div class="sel-card-info">
+              <div class="sel-card-name">${p.name}</div>
+              <div class="sel-card-variant">${lbl || 'No options'}</div>
+            </div>
+            <button class="sel-card-change" onclick="changePick()">Change</button>
+          </div>`;
+        updateLeftView();
+        return;
+      }
+      // Show picker grid
+      const tees = products.filter(p => p.id.includes('-tee') && !p.hamperExtra);
+      const caps = products.filter(p => p.id.includes('-cap') && !p.hamperExtra);
+      let h = '';
+      if (tees.length) {
+        h += '<div class="i-cat-label">Tees</div><div class="i-pick-grid">';
+        tees.forEach(p => { h += iPickCard(p); });
+        h += '</div>';
+      }
+      if (caps.length) {
+        h += '<div class="i-cat-label">Caps</div><div class="i-pick-grid">';
+        caps.forEach(p => { h += iPickCard(p); });
+        h += '</div>';
+      }
+      // Options below grid for focused product
+      if (selId) {
+        h += renderPickerOpts();
+      }
+      area.innerHTML = h;
+      updateLeftView();
+    }
+
+    function iPickCard(p) {
+      const totalStock = Object.values(p.stock).reduce((s, v) => s + v, 0);
+      const soldOut = totalStock === 0;
+      const focused = selId === p.id;
+      return `<div class="i-card${focused ? ' focused' : ''}${soldOut ? ' sold-out' : ''}"
+                   onclick="${soldOut ? '' : `focusPick('${p.id}')`}" data-id="${p.id}">
+        <img class="i-card-img" src="${p.images[0]}" alt="${p.name}" loading="lazy">
+        <div class="i-card-body">
+          <div class="i-card-name">${p.name}</div>
+          <div class="i-card-price">${soldOut ? 'Sold out' : fmt(p.price) + ' value'}</div>
+        </div>
+      </div>`;
+    }
+
+    // Is there any stock for this option, given what's already been picked?
+    function optAvailable(p, choice, optName, val) {
+      const names = Object.keys(p.options);
+      const i = names.indexOf(optName);
+      return Object.entries(p.stock).some(([k, v]) => {
+        if (!(v > 0)) return false;
+        const parts = k.split('|');
+        if (parts[i] !== val) return false;
+        return names.every((n, j) => n === optName || !choice[n] || parts[j] === choice[n]);
+      });
+    }
+
+    // Every colour shown as its own photo so people can see exactly what they're ordering
+    function colourTiles(p, vals, selected, handler, choice) {
+      let h = '<div class="col-tiles">';
+      vals.forEach(val => {
+        const ok = optAvailable(p, choice, 'Colour', val);
+        const photo = p.colourPhotos[val] || p.images[0];
+        h += `<button type="button" class="col-tile${selected === val ? ' sel' : ''}${ok ? '' : ' na'}" ${ok ? '' : 'disabled'}
+                      onclick="${handler}('Colour','${val.replace(/'/g, "\\'")}')">
+          <img src="${photo}" alt="${val}" loading="lazy"><span>${val}${ok ? '' : ' (sold out)'}</span>
+        </button>`;
+      });
+      return h + '</div>';
+    }
+    function optionEntries(p) {
+      return Object.entries(p.options).sort((a, b) => (a[0] === 'Colour' ? -1 : 0) - (b[0] === 'Colour' ? -1 : 0));
+    }
+
+    function renderPickerOpts() {
+      const p = products.find(x => x.id === selId);
+      if (!p) return '';
+      let h = `<div class="i-opts">
+        <div class="i-opts-name">${p.name} — pick your ${Object.keys(p.options).join(' &amp; ').toLowerCase()}</div>`;
+      for (const [optName, vals] of optionEntries(p)) {
+        if (optName === 'Colour' && p.colourPhotos) {
+          h += `<div class="opt-grp"><div class="opt-grp-label">Colour</div>${colourTiles(p, vals, selChoice.Colour, 'pickOpt', selChoice)}</div>`;
+          continue;
+        }
+        h += `<div class="opt-grp"><div class="opt-grp-label">${optName}</div><div class="opt-btns">`;
+        vals.forEach(val => {
+          const hasStock = optAvailable(p, selChoice, optName, val);
+          const sel = selChoice[optName] === val;
+          h += `<button class="opt-btn${sel ? ' sel' : ''}${!hasStock ? ' na' : ''}"
+                        ${!hasStock ? 'disabled title="Out of stock"' : ''}
+                        onclick="pickOpt('${optName}','${val.replace(/'/g,"\\'")}')">
+            ${val}
+          </button>`;
+        });
+        h += '</div></div>';
+      }
+      h += '</div>';
+      return h;
+    }
+
+    function focusPick(productId) {
+      if (selId === productId) return;
+      selId = productId;
+      selChoice = {};
+      pickerOpen = true;
+      basketOpen = false;
+      renderItemArea();
+      updateSummary();
+    }
+
+    function pickOpt(optName, val) {
+      selChoice = { ...selChoice, [optName]: val };
+      const p = products.find(x => x.id === selId);
+      const justDone = p && complete(p, selChoice);
+      if (justDone) {
+        pickerOpen = false; // collapse picker, show selected card
+      }
+      renderItemArea();
+      updateSummary();
+      // Don't jump to paying: take them on to "add anything else"
+      if (justDone) setTimeout(() => e('extrasStep').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    }
+
+    function changePick() {
+      pickerOpen = true;
+      basketOpen = false;
+      renderItemArea();
+      updateSummary();
+    }
+
+    // ── Extras ───────────────────────────────────────────────────────────────
+    function renderExtraCats() {
+      const tees = products.filter(p => p.id.includes('-tee'));
+      const caps = products.filter(p => p.id.includes('-cap'));
+      const teeMin = tees.length ? Math.min(...tees.map(p => p.price - 500)) : 0;
+      const capMin = caps.length ? Math.min(...caps.map(p => p.price - 500)) : 0;
+      let h = '';
+      const btn = (cat, label, list, minP) => `<button class="extra-cat-btn${extraCat === cat ? ' open' : ''}" onclick="toggleExtraCat('${cat}')">
+        <img src="${list[0].images[0]}" alt="">
+        <span class="cat-txt"><span class="cat-plus">+</span>${label}<span class="cat-pr">${list.length > 1 && cat === 'tee' ? 'from ' : ''}${fmt(minP)} &middot; &pound;5 off</span></span>
+      </button>`;
+      if (tees.length) h += btn('tee', 'Add a tee', tees, teeMin);
+      if (caps.length) h += btn('cap', 'Add a cap', caps, capMin);
+      e('extraCats').innerHTML = h;
+    }
+
+    function toggleExtraCat(cat) {
+      extraCat = extraCat === cat ? null : cat;
+      extraFocusId = null;
+      extraCh = {};
+      renderExtraCats();
+      renderExtraPicker();
+    }
+
+    function renderExtraPicker() {
+      const area = e('extraPickerArea');
+      if (!extraCat) { area.hidden = true; updateLeftView(); return; }
+      area.hidden = false;
+      const catProducts = products.filter(p => extraCat === 'tee' ? p.id.includes('-tee') : p.id.includes('-cap'));
+      let h = '<div class="ex-pick-grid">';
+      catProducts.forEach(p => {
+        const totalStock = Object.values(p.stock).reduce((s, v) => s + v, 0);
+        const soldOut = totalStock === 0;
+        const focused = extraFocusId === p.id;
+        const ep = p.price - 500;
+        h += `<div class="ex-pick-card${focused ? ' focused' : ''}${soldOut ? ' sold-out' : ''}"
+                   onclick="${soldOut ? '' : `focusExtra('${p.id}')`}">
+          <img class="ex-pick-img" src="${p.images[0]}" alt="${p.name}" loading="lazy">
+          <div class="ex-pick-name">${p.name}<br><span style="color:var(--gold);font-size:10px;">${soldOut ? 'Sold out' : fmt(ep)}</span></div>
+        </div>`;
+      });
+      h += '</div>';
+      // Options for focused extra product
+      if (extraFocusId) {
+        const p = products.find(x => x.id === extraFocusId);
+        if (p) {
+          for (const [optName, vals] of optionEntries(p)) {
+            if (optName === 'Colour' && p.colourPhotos) {
+              h += `<div class="opt-grp"><div class="opt-grp-label">Colour</div>${colourTiles(p, vals, extraCh.Colour, 'pickExOpt', extraCh)}</div>`;
+              continue;
+            }
+            h += `<div class="opt-grp"><div class="opt-grp-label">${optName}</div><div class="opt-btns">`;
+            vals.forEach(val => {
+              const na = !optAvailable(p, extraCh, optName, val);
+              const sel = extraCh[optName] === val;
+              h += `<button class="opt-btn${sel ? ' sel' : ''}${na ? ' na' : ''}"
+                            ${na ? 'disabled title="Out of stock"' : ''}
+                            onclick="pickExOpt('${optName}','${val.replace(/'/g,"\\'")}')">
+                ${val}
+              </button>`;
+            });
+            h += '</div></div>';
+          }
+          const canAdd = complete(p, extraCh);
+          h += `<button class="ex-add-to" onclick="addExtra()" ${canAdd ? '' : 'disabled'}>+ Add to order</button>`;
+        }
+      }
+      area.innerHTML = h;
+      updateLeftView();
+    }
+
+    function focusExtra(productId) {
+      extraFocusId = productId;
+      extraCh = {};
+      renderExtraPicker();
+    }
+
+    function pickExOpt(optName, val) {
+      extraCh = { ...extraCh, [optName]: val };
+      renderExtraPicker();
+    }
+
+    function addExtra() {
+      const p = products.find(x => x.id === extraFocusId);
+      if (!p || !complete(p, extraCh)) return;
+      const key = ek(p.id, extraCh);
+      if (extrasMap.has(key)) {
+        if (extrasMap.get(key).qty + 1 > stock(p, extraCh)) { alert('Sorry, we only have ' + stock(p, extraCh) + ' of those left.'); return; }
+        extrasMap.get(key).qty += 1;
+      } else extrasMap.set(key, { product: p, choice: { ...extraCh }, qty: 1 });
+      extraFocusId = null;
+      extraCh = {};
+      extraCat = null;
+      renderExtraCats();
+      renderExtraPicker();
+      renderExtrasList();
+      updateSummary();
+    }
+
+    function renderExtrasList() {
+      let h = '';
+      extrasMap.forEach((item, key) => {
+        const ep = item.product.price - 500;
+        const lbl = variantLabel(item.product, item.choice);
+        const thumb = productThumb(item.product, item.choice);
+        const safeKey = key.replace(/'/g, "\\'");
+        h += `<div class="extra-row">
+          <img class="ex-row-thumb" src="${thumb}" alt="${item.product.name}">
+          <div class="ex-row-info">
+            <div class="ex-row-name">${item.product.name}</div>
+            <div class="ex-row-variant">${lbl || ''}</div>
+          </div>
+          <div class="ex-row-qty">
+            <button class="ex-qty-btn" onclick="changeExtraQty('${safeKey}',-1)">−</button>
+            <span>${item.qty}</span>
+            <button class="ex-qty-btn" onclick="changeExtraQty('${safeKey}',1)">+</button>
+          </div>
+          <span class="ex-row-price">${fmt(ep * item.qty)}</span>
+          <button class="ex-row-remove" onclick="removeExtra('${safeKey}')" title="Remove">&times;</button>
+        </div>`;
+      });
+      e('extrasList').innerHTML = h;
+    }
+
+    function changeExtraQty(key, delta) {
+      const item = extrasMap.get(key);
+      if (!item) return;
+      if (delta > 0 && item.qty + delta > stock(item.product, item.choice)) return; // no more in stock
+      item.qty = Math.max(0, item.qty + delta);
+      if (item.qty === 0) extrasMap.delete(key);
+      renderExtrasList();
+      updateSummary();
+    }
+
+    function removeExtra(key) {
+      extrasMap.delete(key);
+      renderExtrasList();
+      updateSummary();
+    }
+
+    // ── Go to basket (with the "are you sure?" pop-up, once) ─────────────────
+    function openBasket() {
+      basketOpen = true;
+      updateSummary();
+      setTimeout(() => e('oSummary').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    }
+    // The pop-up reuses the real add-extras controls: they move into it while it is open
+    // and go back to the page when it closes, so adding there works exactly the same.
+    const EXTRA_PARTS = ['extraCats', 'extraPickerArea', 'extrasList'];
+    function syncNudgeLabel() {
+      const b = e('nudgeNo');
+      if (b) b.innerHTML = extrasMap.size ? 'Done &mdash; take me to the basket' : 'No thanks, I&rsquo;m done';
+    }
+    function openNudge() {
+      EXTRA_PARTS.forEach(id => e('nudgeAddArea').appendChild(e(id)));
+      syncNudgeLabel();
+      e('nudge').classList.add('open');
+      e('nudge').setAttribute('aria-hidden', 'false');
+    }
+    function closeNudge() {
+      const anchor = e('goBasketWrap');
+      EXTRA_PARTS.forEach(id => anchor.parentNode.insertBefore(e(id), anchor));
+      e('nudge').classList.remove('open');
+      e('nudge').setAttribute('aria-hidden', 'true');
+    }
+    function backToExtras() {
+      closeNudge();
+      e('extrasStep').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    e('goBasket').addEventListener('click', () => {
+      if (basketOpen) { e('oSummary').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (!nudgeShown) { nudgeShown = true; openNudge(); return; }
+      openBasket();
+    });
+    e('nudgeNo').addEventListener('click', () => { closeNudge(); openBasket(); });
+    e('nudge').addEventListener('click', ev => { if (ev.target === e('nudge')) backToExtras(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && e('nudge').classList.contains('open')) backToExtras(); });
+
+    // ── Summary ──────────────────────────────────────────────────────────────
+    function updateSummary() {
+      syncNudgeLabel();
+      let runExtras = 0, runCount = 0;
+      extrasMap.forEach(item => { runExtras += (item.product.price - 500) * item.qty; runCount += item.qty; });
+      const runTotal = fmt(5000 + runExtras);
+      e('runTotal').textContent = runTotal;
+      e('runTotalNudge').textContent = runTotal;
+      e('runTotalSub').textContent = (runCount ? 'Hamper ' + fmt(5000) + ' + extras ' + fmt(runExtras) + '. ' : '') + 'Postage is added at the next step';
+      const p = products.find(x => x.id === selId);
+      const done = p && complete(p, selChoice);
+      e('sNoItem').hidden = true;
+      e('goBasketWrap').hidden = !done;
+      e('oSummary').hidden = !(done && basketOpen);
+      e('sContent').hidden = !done;
+      if (!done) return;
+
+      const lbl = variantLabel(p, selChoice);
+      e('sRows').innerHTML = `<div class="sum-line">
+        <span class="sum-line-label">GFP Christmas Hamper
+          <span class="sum-line-sub">${p.name}${lbl ? ' — ' + lbl : ''}</span>
+        </span>
+        <span>£50</span>
+      </div>`;
+
+      let extHtml = '', extTotal = 0;
+      extrasMap.forEach((item, key) => {
+        const ep = item.product.price - 500;
+        const lt = ep * item.qty;
+        extTotal += lt;
+        const il = variantLabel(item.product, item.choice);
+        const safeKey = key.replace(/'/g, "\\'");
+        extHtml += `<div class="sum-extra-row">
+          <span>${item.qty}&times; ${item.product.name}${il ? ' (' + il + ')' : ''}</span>
+          <span style="display:flex;align-items:center;gap:6px;">
+            ${fmt(lt)}
+            <button class="sum-remove" onclick="removeExtra('${safeKey}')" title="Remove">&times;</button>
+          </span>
+        </div>`;
+      });
+      e('sExtrasSection').innerHTML = extHtml
+        ? `<div class="sum-line"><span class="sum-line-label">Extras</span><span></span></div>
+           ${extHtml}`
+        : '';
+
+      const regionId = e('regionSel')?.value || 'uk';
+      const reg = shipping.find(r => r.id === regionId);
+      const extraQty = [...extrasMap.values()].reduce((n, x) => n + x.qty, 0);
+      const itemCount = 1 + extraQty;
+      const postage = reg ? (itemCount >= 3 ? reg.large : reg.small) : 0;
+      e('sPostage').textContent = reg ? fmt(postage) : '—';
+      e('sTotal').textContent = fmt(5000 + extTotal + postage);
+    }
+
+    // ── Regions ──────────────────────────────────────────────────────────────
+    function renderRegions() {
+      const sel = e('regionSel');
+      if (!sel || !shipping.length) return;
+      sel.innerHTML = shipping.map(r => `<option value="${r.id}">${r.label}</option>`).join('');
+      sel.addEventListener('change', updateSummary);
+    }
+
+    // ── Checkout ─────────────────────────────────────────────────────────────
+    e('checkoutBtn').addEventListener('click', async () => {
+      const btn = e('checkoutBtn');
+      const msg = e('checkoutMsg');
+      const p = products.find(x => x.id === selId);
+      if (!p || !complete(p, selChoice)) {
+        msg.textContent = 'Please pick your clothing item and options first.';
+        msg.className = 's-msg err';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Opening checkout…';
+      msg.textContent = '';
+      msg.className = 's-msg';
+
+      try {
+        const res = await fetch('/api/hamper-checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            included: { id: p.id, choice: selChoice },
+            extras: [...extrasMap.values()].map(x => ({ id: x.product.id, choice: x.choice, qty: x.qty })),
+            region: e('regionSel').value,
+          }),
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          msg.textContent = json.error || 'Something went wrong. Please try again.';
+          msg.className = 's-msg err';
+          btn.disabled = false;
+          btn.textContent = 'Pay by card, Apple Pay or Google Pay';
+          return;
+        }
+        location.href = json.url;
+      } catch(err) {
+        msg.textContent = 'Couldn\'t connect to checkout — please try again.';
+        msg.className = 's-msg err';
+        btn.disabled = false;
+        btn.textContent = 'Pay by card, Apple Pay or Google Pay';
+      }
+    });
+
+    // ── Popup / nav ───────────────────────────────────────────────────────────
+    document.querySelectorAll('[data-close]').forEach(el => {
+      el.addEventListener('click', () => {
+        e('orderThanks').hidden = true;
+        history.replaceState({}, '', location.pathname);
+      });
+    });
+    document.querySelector('.menu-toggle').addEventListener('click', function() {
+      document.getElementById('mainNav').classList.toggle('open');
+    });
+
+    // ── Shared photo viewer: click to open, click again to zoom, move to look around ──
+    window.gfpLightbox = (function () {
+      const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbStage = document.getElementById('lbStage');
+      const prev = document.getElementById('lbPrev'), next = document.getElementById('lbNext');
+      let list = [], idx = 0, onClose = null;
+      function show(n) {
+        idx = (n + list.length) % list.length;
+        lbImg.src = list[idx].src;
+        lbImg.alt = list[idx].alt || '';
+        lb.classList.remove('zoomed');
+        lbImg.style.transformOrigin = '50% 50%';
+      }
+      function open(l, i, cb) {
+        list = l; onClose = cb || null;
+        prev.style.display = next.style.display = list.length > 1 ? '' : 'none';
+        show(i || 0);
+        lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+      }
+      function close() {
+        lb.classList.remove('open', 'zoomed'); lb.setAttribute('aria-hidden', 'true');
+        if (onClose) onClose();
+      }
+      function pan(ev) {
+        if (!lb.classList.contains('zoomed')) return;
+        const r = lbImg.getBoundingClientRect();
+        const pt = ev.touches ? ev.touches[0] : ev;
+        const x = Math.min(Math.max(((pt.clientX - (r.left + r.width / 2)) / r.width) + 0.5, 0), 1);
+        const y = Math.min(Math.max(((pt.clientY - (r.top + r.height / 2)) / r.height) + 0.5, 0), 1);
+        lbImg.style.transformOrigin = (x * 100) + '% ' + (y * 100) + '%';
+      }
+      lbImg.addEventListener('click', ev => {
+        if (!lb.classList.contains('zoomed')) {
+          const r = lbImg.getBoundingClientRect();
+          lbImg.style.transformOrigin = (((ev.clientX - r.left) / r.width) * 100) + '% ' + (((ev.clientY - r.top) / r.height) * 100) + '%';
+        }
+        lb.classList.toggle('zoomed');
+      });
+      lbImg.addEventListener('mousemove', pan);
+      lbImg.addEventListener('touchmove', pan, { passive: true });
+      document.getElementById('lbClose').addEventListener('click', close);
+      prev.addEventListener('click', () => show(idx - 1));
+      next.addEventListener('click', () => show(idx + 1));
+      lbStage.addEventListener('click', ev => { if (ev.target === lbStage) close(); });
+      document.addEventListener('keydown', ev => {
+        if (!lb.classList.contains('open')) return;
+        if (ev.key === 'Escape') close();
+        else if (ev.key === 'ArrowLeft') show(idx - 1);
+        else if (ev.key === 'ArrowRight') show(idx + 1);
+      });
+      return { open };
+    })();
+
+    // ── Revolving crew photos on the left ─────────────────────────────────────
+    (function () {
+      const box = document.getElementById('crewSlides');
+      if (!box) return;
+      const slides = Array.from(box.querySelectorAll('.collage-slide'));
+      const dotsBox = document.getElementById('crewDots');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const load = img => { if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src; };
+      const dots = slides.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'collage-dot' + (i === 0 ? ' active' : '');
+        b.setAttribute('aria-label', 'Show photo ' + (i + 1));
+        b.addEventListener('click', () => { show(i); restart(); });
+        dotsBox.appendChild(b);
+        return b;
+      });
+      let cur = 0, timer = null;
+      function show(n) {
+        n = (n + slides.length) % slides.length;
+        load(slides[n]);
+        slides[cur].classList.remove('active'); dots[cur].classList.remove('active');
+        slides[n].classList.add('active'); dots[n].classList.add('active');
+        cur = n;
+      }
+      function restart() {
+        if (reduced) return;
+        clearInterval(timer);
+        timer = setInterval(() => {
+          if (document.hidden) return;
+          const next = slides[(cur + 1) % slides.length];
+          load(next);
+          if (!next.complete || !next.naturalWidth) return;
+          show(cur + 1);
+        }, 5000);
+      }
+      window.addEventListener('load', () => slides.forEach(load));
+      restart();
+
+      // Click the crew photos to open them big (zoom lives in the shared lightbox)
+      box.addEventListener('click', ev => {
+        if (ev.target.closest('.collage-dot')) return;
+        clearInterval(timer);
+        window.gfpLightbox.open(slides.map(sl => ({ src: sl.dataset.src || sl.getAttribute('src'), alt: sl.alt })), cur, restart);
+      });
+    })();
+
+    // Click any "included" photo to see it big
+    (function () {
+      const imgs = Array.from(document.querySelectorAll('.inc-item img'));
+      imgs.forEach((im, i) => im.addEventListener('click', () => {
+        if (window.gfpLightbox) window.gfpLightbox.open(imgs.map(x => ({ src: x.src, alt: x.alt })), i);
+      }));
+    })();
+
+    init();
+  </script>
+  <script src="wave.js?v=5"></script>
+</body>
+</html>

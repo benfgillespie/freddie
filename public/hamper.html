@@ -56,7 +56,7 @@
       font-size: 44px; line-height: 1.05; letter-spacing: .01em; margin-bottom: 14px;
     }
     .hamper-intro h1 span { color: var(--gold); }
-    .beanie-promo { padding: 34px 0 0; }
+    .beanie-promo { padding: 0 0 56px; }
     .beanie-promo[hidden] { display: none; }
     .beanie-card {
       display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 26px;
@@ -71,7 +71,7 @@
     .beanie-left { display: inline-block; margin-top: 12px; background: #ff5c8a; color: #0B0B0C; font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; }
     .beanie-left:empty { display: none; }
     @media (max-width: 560px) {
-      .beanie-promo { padding: 16px 0 0; }
+      .beanie-promo { padding: 0 0 36px; }
       .beanie-card { grid-template-columns: 76px 1fr; gap: 14px; padding: 10px 14px 10px 10px; border-width: 1.5px; }
       .beanie-card img { width: 76px; height: 76px; border-width: 2px; box-shadow: 2px 2px 0 #000; }
       .beanie-eyebrow { font-size: 11px; margin-bottom: 2px; }
@@ -641,21 +641,6 @@
       </div>
     </section>
 
-    <!-- First 8 orders get a free beanie (hides itself once the 8 are gone) -->
-    <section class="beanie-promo" id="beanieNote" hidden>
-      <div class="wrap">
-        <div class="beanie-card">
-          <img src="/img/shop/hamper-beanie.jpg" alt="Black beanies with Finger Blaster, Tails Make a Difference and Stay Fresh patches" loading="lazy">
-          <div>
-            <div class="beanie-eyebrow">Hamper bonus</div>
-            <h2>First 8 orders get a <span>free beanie</span></h2>
-            <p>A free beanie goes in the box with your hamper.</p>
-            <span class="beanie-left" id="beanieLeft"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Included in the hamper -->
     <section class="hamper-included">
       <div class="wrap">
@@ -667,6 +652,21 @@
           <div class="inc-item"><img src="/img/shop/hamper-inc-holder.jpg" alt="The custom GFP earplug holder" loading="lazy"><div class="inc-item-body"><h3>Earplugs</h3><p>In a custom GFP holder, for your loved one to drown out the sound of our podcast as you listen. Use the holder for your nuts &lsquo;n&rsquo; bolts once you&rsquo;re done with them!</p></div></div>
           <div class="inc-item"><img src="/img/shop/hamper-inc-airfreshener.jpg" alt="The custom black heart-shaped GFP air freshener" loading="lazy" style="object-position:center 55%"><div class="inc-item-body"><h3>Air freshener</h3><p>Black, heart-shaped to signify Freddie&rsquo;s love of foiling.</p></div></div>
           <div class="inc-item"><img src="/img/shop/hamper-inc-stickers.jpg?v=2" alt="GFP stickers: Tinger Blaster, the GFP logo and Wang Lordz" loading="lazy" style="object-fit:contain;background:#1a1a18"><div class="inc-item-body"><h3>Stickers</h3><p>For the board, the van or the fridge.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- First 8 orders get a free beanie (hides itself once the 8 are gone) -->
+    <section class="beanie-promo" id="beanieNote" hidden>
+      <div class="wrap">
+        <div class="beanie-card">
+          <img src="/img/shop/hamper-beanie.jpg" alt="Black beanies with Finger Blaster, Tails Make a Difference and Stay Fresh patches" loading="lazy">
+          <div>
+            <div class="beanie-eyebrow">Hamper bonus</div>
+            <h2>First 8 orders get a <span>free beanie</span></h2>
+            <p>A free beanie goes in the box with your hamper.</p>
+            <span class="beanie-left" id="beanieLeft"></span>
+          </div>
         </div>
       </div>
     </section>

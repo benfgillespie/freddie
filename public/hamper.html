@@ -296,6 +296,7 @@
       cursor: pointer; margin-top: 14px;
       transition: opacity .1s;
     }
+    .opt-hint { font-size: 13px; color: var(--text-secondary); margin: 4px 0 12px; }
     .ex-add-to:disabled { opacity: .35; cursor: not-allowed; }
 
     /* Extras list (added items) */
@@ -1005,7 +1006,10 @@
             h += '</div></div>';
           }
           const canAdd = complete(p, extraCh);
-          h += `<button class="ex-add-to" onclick="addExtra()" ${canAdd ? '' : 'disabled'}>+ Add to order</button>`;
+          const missing = Object.keys(p.options).filter(n => !extraCh[n]);
+          const anyOff = Object.entries(p.options).some(([n, vs]) => vs.some(v => !optAvailable(p, extraCh, n, v)));
+          if (anyOff) h += `<p class="opt-hint">Crossed-out options are sold out${Object.keys(extraCh).length ? ' in what you\u2019ve picked so far' : ''}. Try another colour or size.</p>`;
+          h += `<button class="ex-add-to" onclick="addExtra()" ${canAdd ? '' : 'disabled'}>${canAdd ? '+ Add to order' : 'Now pick your ' + missing.map(n => n.toLowerCase()).join(' and ')}</button>`;
         }
       }
       area.innerHTML = h;

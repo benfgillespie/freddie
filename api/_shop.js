@@ -150,6 +150,10 @@ export const HAMPER_SHIPPING = SHIPPING.map(r => ({
   ...({ uk: { small: 400, large: 400 }, europe: { small: 1500, large: 1500 }, usa: { small: 2500, large: 2500 }, 'aus-nz': { small: 3000, large: 3000 } }[r.id]),
 }));
 
+// "First 8 hamper orders get a free beanie": counted from startsAt (just after the refunded test order).
+// The note on the site disappears by itself once `limit` hamper orders have been paid.
+export const HAMPER_BEANIE_PROMO = { limit: 8, startsAt: '2026-11-30T15:35:01Z' };
+
 export const variantKey = (product, choice) =>
   Object.keys(product.options).map(name => choice[name]).join('|');
 

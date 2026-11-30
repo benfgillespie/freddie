@@ -3,7 +3,7 @@
 // /api/stripe-webhook, so Stripe retrying a webhook can't count a sale twice.
 // Without BLOB_READ_WRITE_TOKEN (e.g. the local preview) it falls back to the _shop.js counts.
 import { put, list } from '@vercel/blob';
-import { STOCK_COUNTED_AT, stockFor, variantKey } from './_shop.js';
+import { STOCK_COUNTED_AT, PRODUCTS, stockFor, variantKey } from './_shop.js';
 
 const PREFIX = 'shop/sales/';
 const soldKey = (productId, variant) => `${productId}::${variant}`;
@@ -44,11 +44,28 @@ export function withLiveStock(product, sold) {
 }
 
 // items: [[productId, variant, qty], ...] as stored in the Checkout Session metadata
-export async function recordSale(sessionId, items) {
-  await put(`${PREFIX}${sessionId}.json`, JSON.stringify({ items }), {
+export async function recordSale(sessionId, items, extra = {}) {
+  await put(`${PREFIX}${sessionId}.json`, JSON.stringify({ items, ...extra }), {
     access: 'public',
     contentType: 'application/json',
     addRandomSuffix: false,
     allowOverwrite: true,
   });
+}
+
+// How many paid hamper orders since `sinceIso` (a sale counts as a hamper order if it was flagged
+// as one, or contains a hamper-only product). Without the Blob token (local preview) it is 0.
+export async function countHamperOrders(sinceIso) {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return 0;
+  const since = new Date(sinceIso);
+  const hamperIds = new Set(PRODUCTS.filter(p => p.hamperOnly).map(p => p.id));
+  const blobs = [];
+  let cursor;
+  do {
+    const page = await list({ prefix: PREFIX, cursor });
+    blobs.push(...page.blobs.filter(b => new Date(b.uploadedAt) >= since));
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  const sales = await Promise.all(blobs.map(b => fetch(b.url).then(r => r.json())));
+  return sales.filter(sale => sale.hamper || (sale.items || []).some(([id]) => hamperIds.has(id))).length;
 }

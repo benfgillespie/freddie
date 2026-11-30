@@ -45,7 +45,7 @@ export default async function handler(req, res) {
     event.type === 'checkout.session.async_payment_succeeded';
   if (paid && session.metadata?.items) {
     try {
-      await recordSale(session.id, JSON.parse(session.metadata.items));
+      await recordSale(session.id, JSON.parse(session.metadata.items), { hamper: session.metadata.hamper === '1' });
     } catch (err) {
       // A 500 makes Stripe retry later, and recordSale is safe to repeat
       console.error('Stripe webhook: could not record sale', session.id, err);

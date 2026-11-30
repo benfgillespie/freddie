@@ -10,7 +10,7 @@
 
 // When the stock counts below were last checked. Online orders after this time are taken off
 // them automatically (see _stock.js), so set it to now whenever you change any counts.
-export const STOCK_COUNTED_AT = '2026-11-30T12:00:00Z';
+export const STOCK_COUNTED_AT = '2026-11-30T15:14:39Z';
 
 export const PRODUCTS = [
   // ── New hamper-only products ─────────────────────────────────────────────
@@ -95,7 +95,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['Small', 'Medium', 'Large', 'X Large'], Colour: ['Blue', 'Black'] },
     colourPhotos: { Blue: '/img/shop/gfp-tee-blue.webp', Black: '/img/shop/gfp-tee-black.webp' },
-    stock: { 'X Large|Blue': 1, 'Large|Black': 1 },
+    stock: { 'X Large|Blue': 1, 'Large|Black': 0 },
   },
   {
     id: 'gfp-wang-lordz-tee',

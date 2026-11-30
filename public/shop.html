@@ -211,7 +211,6 @@
       if (!tag) return;
       fetch('/api/hamper-promo').then(r => r.json()).then(p => {
         if (!p.active) return;
-        document.getElementById('beanieTagLeft').textContent = p.sold > 0 ? (p.remaining === 1 ? 'Last one!' : p.remaining + ' left') : '';
         tag.hidden = false;
       }).catch(() => {});
     })();

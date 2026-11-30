@@ -4,7 +4,7 @@ import { PRODUCTS } from './_shop.js';
 import { parseEpisodes } from './episode.js';
 
 const SITE = 'https://genericfoilingpod.com';
-const PAGES = ['/', '/episodes', '/about', '/blog', '/shop', '/newsletter', '/contact', '/privacy', '/shop-terms'];
+const PAGES = ['/', '/episodes', '/about', '/blog', '/shop', '/hamper', '/newsletter', '/contact', '/privacy', '/shop-terms'];
 
 export default async function handler(req, res) {
   const urls = PAGES.map(path => ({ path }));

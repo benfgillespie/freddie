@@ -421,6 +421,9 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23d9a521' stroke-width='2'/%3E%3C/svg%3E");
       background-repeat: no-repeat; background-position: right 14px center;
     }
+    .i-card-cols { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
+    .i-card-cols i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--border-3); display: block; }
+    .i-card-cols span { font: 600 11px 'Barlow Condensed', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-left: 4px; white-space: nowrap; }
     .sum-sel-hint { font-size: 13px; color: var(--text-secondary); margin: -8px 0 16px; }
     .sum-sel:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
     .sum-pay-btn {
@@ -914,6 +917,14 @@
       updateLeftView();
     }
 
+    // Little colour dots on each card, so it's obvious there's a choice of colours
+    function cardColours(p) {
+      const cols = (p.options && p.options.Colour) || [];
+      if (cols.length < 2) return '';
+      const dots = cols.map(c => `<i style="background:${(p.swatches && p.swatches[c]) || '#777'}" title="${c}"></i>`).join('');
+      return `<div class="i-card-cols">${dots}<span>${cols.length} colours</span></div>`;
+    }
+
     function iPickCard(p) {
       const totalStock = Object.values(p.stock).reduce((s, v) => s + v, 0);
       const soldOut = totalStock === 0;
@@ -924,6 +935,7 @@
         <div class="i-card-body">
           <div class="i-card-name">${p.name}</div>
           <div class="i-card-price">${soldOut ? 'Sold out' : fmt(p.price) + ' value'}</div>
+          ${soldOut ? '' : cardColours(p)}
         </div>
       </div>`;
     }
@@ -1006,6 +1018,8 @@
       basketOpen = false;
       renderItemArea();
       updateSummary();
+      // The colour/size choices appear below the cards: take them there (matters most on phones)
+      setTimeout(() => { const o = document.querySelector('.i-opts'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
     }
 
     function pickOpt(optName, val) {

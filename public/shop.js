@@ -92,7 +92,13 @@
         refresh(card, p); showColour(card, p);
       }));
     });
-    card.querySelector('.add-btn').addEventListener('click', () => add(card, p));
+    card.querySelector('.add-btn').addEventListener('click', e => {
+      if (e.currentTarget.dataset.soldout && window.gfpNotify) {
+        const choice = choiceOf(card);
+        return window.gfpNotify.open({ id: p.id, choice, name: p.name, label: p.name + (label(p, choice) ? ' (' + label(p, choice) + ')' : '') });
+      }
+      add(card, p);
+    });
     refresh(card, p);
     showColour(card, p);
   }
@@ -252,8 +258,10 @@
     else if (left <= 0) { note.textContent = 'All we’ve got is in your basket'; note.className = 'stock-note out'; }
     else if (stockFor(p, choice) === 1) { note.textContent = 'Last one!'; note.className = 'stock-note low'; }
     else { note.textContent = ''; note.className = 'stock-note'; }
-    btn.disabled = left <= 0;
-    btn.textContent = stockFor(p, choice) === 0 ? 'Sold out' : 'Add to basket';
+    const soldNow = stockFor(p, choice) === 0;
+    btn.disabled = !soldNow && left <= 0;
+    btn.textContent = soldNow ? 'Tell me when it’s back' : 'Add to basket';
+    btn.dataset.soldout = soldNow ? '1' : '';
   }
 
   function add(card, p) {

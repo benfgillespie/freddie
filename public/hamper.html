@@ -424,6 +424,7 @@
     .i-card-cols { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
     .i-card-cols i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--border-3); display: block; }
     .i-card-cols span { font: 600 11px 'Barlow Condensed', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-left: 4px; white-space: nowrap; }
+    .notify-link { background: none; border: 0; color: var(--gold); font: 600 14px 'Barlow', sans-serif; text-decoration: underline; cursor: pointer; padding: 0; margin-top: 4px; text-align: left; }
     .sum-sel-hint { font-size: 13px; color: var(--text-secondary); margin: -8px 0 16px; }
     .sum-sel:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
     .sum-pay-btn {
@@ -930,7 +931,7 @@
       const soldOut = totalStock === 0;
       const focused = selId === p.id;
       return `<div class="i-card${focused ? ' focused' : ''}${soldOut ? ' sold-out' : ''}"
-                   onclick="${soldOut ? '' : `focusPick('${p.id}')`}" data-id="${p.id}">
+                   onclick="${soldOut ? `notifyMe('${p.id}')` : `focusPick('${p.id}')`}" data-id="${p.id}">
         <img class="i-card-img" src="${cardPhoto(p)}" alt="${p.name}" loading="lazy">
         <div class="i-card-body">
           <div class="i-card-name">${p.name}</div>
@@ -1006,8 +1007,15 @@
         });
         h += '</div></div>';
       }
+      const anyOut = Object.values(p.stock).some(v => !(v > 0)) || Object.keys(p.stock).length < optionEntries(p).reduce((n, [, v]) => n * v.length, 1);
+      if (anyOut) h += `<button type="button" class="notify-link" onclick="notifyMe('${p.id}')">Can&rsquo;t see your size or colour? Tell me when it&rsquo;s back</button>`;
       h += '</div>';
       return h;
+    }
+
+    function notifyMe(productId) {
+      const p = products.find(x => x.id === productId);
+      if (p && window.gfpNotify) window.gfpNotify.open({ id: p.id, choice: productId === selId ? selChoice : {}, name: p.name, label: p.name });
     }
 
     function focusPick(productId) {
@@ -1473,5 +1481,6 @@
     init();
   </script>
   <script src="wave.js?v=5"></script>
+<script src="/notify.js?v=1"></script>
 </body>
 </html>

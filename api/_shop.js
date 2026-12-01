@@ -214,6 +214,10 @@ export const HAMPER_BEANIE_PROMO = { limit: 8, startsAt: '2026-11-30T15:35:01Z' 
 // What an extra costs next to a hamper: normally £5 off its shop price, unless it has its own extraPrice
 export const extraPriceOf = p => (p.extraPrice != null ? p.extraPrice : p.price - 500);
 
+// Joke code: 'xfoils' (any capitals) ADDS 10% to the items total. Returns the extra pence, or 0 for any other code.
+export const promoSurcharge = (code, itemsPence) =>
+  /^\s*xfoils\s*$/i.test(String(code || '')) ? Math.round(itemsPence * 0.1) : 0;
+
 export const variantKey = (product, choice) =>
   Object.keys(product.options).map(name => choice[name]).join('|');
 

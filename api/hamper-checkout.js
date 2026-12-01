@@ -2,7 +2,7 @@
 // Accepts: { included: {id, choice}, extras: [{id, choice, qty}], region }
 // The hamper is a flat £50 line item; extras are priced at product.price - £5.
 // Stock is tracked the same way as /api/checkout (metadata[items] → stripe-webhook → blob).
-import { PRODUCTS, HAMPER_SHIPPING, HAMPER_BEANIE_PROMO, postageFor, variantKey, extraPriceOf } from './_shop.js';
+import { PRODUCTS, HAMPER_SHIPPING, HAMPER_BEANIE_PROMO, postageFor, variantKey, extraPriceOf, promoSurcharge } from './_shop.js';
 import { countHamperOrders } from './_stock.js';
 import { loadSold, stockLeft } from './_stock.js';
 
@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return res.status(503).json({ error: 'Payments aren\'t switched on yet. Please try again soon.' });
 
-  const { included, extras = [], region: regionId } = req.body || {};
+  const { included, extras = [], region: regionId, code } = req.body || {};
   const region = HAMPER_SHIPPING.find(r => r.id === regionId);
   if (!region || !included?.id) {
     return res.status(400).json({ error: 'Please choose a region and your included item.' });
@@ -104,6 +104,15 @@ export default async function handler(req, res) {
     form.append(`line_items[${idx}][price_data][product_data][name]`, `${product.name} – ${label}`);
     form.append(`line_items[${idx}][price_data][product_data][images][0]`, `${origin}${product.images[0]}`);
   });
+
+  const surcharge = promoSurcharge(code, 5000 + extraLines.reduce((n, l) => n + extraPriceOf(l.product) * l.qty, 0));
+  if (surcharge > 0) {
+    const i = extraLines.length + 1;
+    form.append(`line_items[${i}][quantity]`, '1');
+    form.append(`line_items[${i}][price_data][currency]`, 'gbp');
+    form.append(`line_items[${i}][price_data][unit_amount]`, String(surcharge));
+    form.append(`line_items[${i}][price_data][product_data][name]`, 'XFOILS code: +10%');
+  }
 
   try {
     const stripe = await fetch('https://api.stripe.com/v1/checkout/sessions', {

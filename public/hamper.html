@@ -634,6 +634,8 @@
               <label class="sum-sel-label" for="regionSel">Posting to (tap to change country)</label>
               <select class="sum-sel" id="regionSel"></select>
               <p class="sum-sel-hint">Ireland and the rest of Europe: choose &ldquo;Europe&rdquo;. Postage updates above.</p>
+              <label class="sum-sel-label" for="promoCode">Discount code (optional)</label>
+              <input class="sum-sel" id="promoCode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="background-image:none;padding-right:14px;cursor:text">
               <button class="sum-pay-btn" id="checkoutBtn">Pay by card, Apple Pay or Google Pay</button>
               <p class="s-msg" id="checkoutMsg" aria-live="polite"></p>
               <p class="s-fine">Secure payment by Stripe. See our <a href="/shop-terms.html">shop terms &amp; returns</a>.</p>
@@ -1305,6 +1307,7 @@
             included: { id: p.id, choice: selChoice },
             extras: [...extrasMap.values()].map(x => ({ id: x.product.id, choice: x.choice, qty: x.qty })),
             region: e('regionSel').value,
+            code: (e('promoCode') || {}).value || '',
           }),
         });
         const json = await res.json();

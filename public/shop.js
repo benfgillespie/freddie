@@ -337,7 +337,7 @@
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: basket, region: regionSelect.value }),
+        body: JSON.stringify({ items: basket, region: regionSelect.value, code: (document.getElementById('basketCode') || {}).value || '' }),
       });
       const data = await res.json();
       if (data.url) { location.href = data.url; return; }

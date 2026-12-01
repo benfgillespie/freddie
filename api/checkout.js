@@ -1,6 +1,6 @@
 // Turns a basket into a Stripe Checkout page. Prices, stock and postage come from _shop.js,
 // never from the browser. Needs STRIPE_SECRET_KEY set in Vercel (Ben).
-import { PRODUCTS, SHIPPING, postageFor, variantKey } from './_shop.js';
+import { PRODUCTS, SHIPPING, postageFor, variantKey, promoSurcharge } from './_shop.js';
 import { loadSold, stockLeft } from './_stock.js';
 
 // The order goes to Stripe as JSON in one metadata value, which is capped at 500 characters
@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return res.status(503).json({ error: 'Payments aren’t switched on yet. Please try again soon.' });
 
-  const { items, region: regionId } = req.body || {};
+  const { items, region: regionId, code } = req.body || {};
   const region = SHIPPING.find(r => r.id === regionId);
   if (!region || !Array.isArray(items) || !items.length) {
     return res.status(400).json({ error: 'Your basket looks empty.' });
@@ -67,6 +67,15 @@ export default async function handler(req, res) {
     form.append(`line_items[${i}][price_data][product_data][name]`, `${product.name} – ${label}`);
     form.append(`line_items[${i}][price_data][product_data][images][0]`, origin + product.images[0]);
   });
+
+  const extra = promoSurcharge(code, [...lines.values()].reduce((n, l) => n + l.product.price * l.qty, 0));
+  if (extra > 0) {
+    const i = lines.size;
+    form.append(`line_items[${i}][quantity]`, '1');
+    form.append(`line_items[${i}][price_data][currency]`, 'gbp');
+    form.append(`line_items[${i}][price_data][unit_amount]`, String(extra));
+    form.append(`line_items[${i}][price_data][product_data][name]`, 'XFOILS code: +10%');
+  }
 
   try {
     const stripe = await fetch('https://api.stripe.com/v1/checkout/sessions', {

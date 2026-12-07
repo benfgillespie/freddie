@@ -182,7 +182,7 @@ const RANGE_EXTRAS = {
       'Navy & Yellow': 'linear-gradient(135deg, #2f5d9a 50%, #d9a521 50%)',
       'Black': '#151a2b',
     },
-    lookbook: { card: LOOK(6), 'Navy & White': [LOOK(6)], 'Wine & Black': null, 'Grey, Blue & Green': null, 'Navy & Yellow': null, 'Black': null },
+    lookbook: { card: '/img/shop/hamper-podcast-cap-navywhite-front.jpg', 'Navy & White': null, 'Wine & Black': null, 'Grey, Blue & Green': null, 'Navy & Yellow': null, 'Black': null },
   },
   'gfp-mens-logo-tee': { swatches: { 'Blue': '#5e7aa6', 'Black': '#141414' } },
   'gfp-wang-lordz-tee': { swatches: { 'Blue': '#5e7aa6', 'Black': '#141414', 'Lilac': '#b4a3c8' } },

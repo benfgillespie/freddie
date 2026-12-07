@@ -1015,7 +1015,7 @@
 
     function notifyMe(productId) {
       const p = products.find(x => x.id === productId);
-      if (p && window.gfpNotify) window.gfpNotify.open({ id: p.id, choice: productId === selId ? selChoice : {}, name: p.name, label: p.name });
+      if (p && window.gfpNotify) window.gfpNotify.open({ id: p.id, choice: productId === selId ? selChoice : {}, options: p.options, name: p.name });
     }
 
     function focusPick(productId) {
@@ -1481,6 +1481,6 @@
     init();
   </script>
   <script src="wave.js?v=5"></script>
-<script src="/notify.js?v=1"></script>
+<script src="/notify.js?v=2"></script>
 </body>
 </html>

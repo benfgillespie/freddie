@@ -95,7 +95,7 @@
     card.querySelector('.add-btn').addEventListener('click', e => {
       if (e.currentTarget.dataset.soldout && window.gfpNotify) {
         const choice = choiceOf(card);
-        return window.gfpNotify.open({ id: p.id, choice, name: p.name, label: p.name + (label(p, choice) ? ' (' + label(p, choice) + ')' : '') });
+        return window.gfpNotify.open({ id: p.id, choice, options: p.options, name: p.name });
       }
       add(card, p);
     });

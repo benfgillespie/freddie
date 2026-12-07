@@ -15,6 +15,9 @@
   .gn-go:disabled{opacity:.5;cursor:default}
   .gn-fine{font-size:12px!important;color:#9a9a96!important;margin:12px 0 0!important}
   .gn-msg{min-height:18px;font-size:14px;color:#ff8a7a;margin:8px 0 0}
+  .gn-opt{margin:0 0 12px}
+  .gn-opt label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#d6d6d2;margin-bottom:4px}
+  .gn-opt select{width:100%;box-sizing:border-box;background:#0f0f0e;border:1.5px solid #555;color:#fff;font:inherit;font-size:16px;padding:11px 12px}
   .gn-trap{position:absolute;left:-9999px;opacity:0;height:0;width:0}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -27,6 +30,7 @@
       <p class="gn-item" id="gnItem"></p>
       <p>Leave your email and we&rsquo;ll let you know if it comes back, or if we make more.</p>
       <form id="gnF" novalidate>
+        <div id="gnOpts"></div>
         <input type="email" id="gnEmail" placeholder="Your email address" autocomplete="email" required>
         <input class="gn-trap" type="text" id="gnTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="gn-go" type="submit" id="gnGo">Keep me posted</button>
@@ -58,7 +62,7 @@
     try {
       const res = await fetch('/api/notify', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: $('gnEmail').value, website: $('gnTrap').value, t: opened, id: ctx.id, choice: ctx.choice || {}, item: ctx.name }),
+        body: JSON.stringify({ email: $('gnEmail').value, website: $('gnTrap').value, t: opened, id: ctx.id, choice: pickedChoice(), item: ctx.name }),
       });
       const j = await res.json().catch(() => ({}));
       if (res.ok) { $('gnForm').hidden = true; $('gnDone').hidden = false; return; }
@@ -67,10 +71,31 @@
     go.disabled = false; go.textContent = 'Keep me posted';
   });
 
+  // Size / colour drop-downs, so we always know which one they want
+  function pickedChoice() {
+    const out = Object.assign({}, (ctx && ctx.choice) || {});
+    wrap.querySelectorAll('#gnOpts select').forEach(sel => { if (sel.value) out[sel.dataset.opt] = sel.value; });
+    return out;
+  }
+  function buildOpts(c) {
+    const box = $('gnOpts'); box.innerHTML = '';
+    Object.keys(c.options || {}).forEach(name => {
+      const d = document.createElement('div'); d.className = 'gn-opt';
+      const lab = document.createElement('label'); lab.textContent = name;
+      const sel = document.createElement('select'); sel.dataset.opt = name;
+      const first = document.createElement('option'); first.value = ''; first.textContent = 'Not sure / any ' + name.toLowerCase();
+      sel.appendChild(first);
+      c.options[name].forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+      if (c.choice && c.choice[name]) sel.value = c.choice[name];
+      d.appendChild(lab); d.appendChild(sel); box.appendChild(d);
+    });
+  }
+
   window.gfpNotify = {
     open(c) {
       ctx = c; opened = Date.now();
-      $('gnItem').textContent = c.label || c.name;
+      $('gnItem').textContent = c.name;
+      buildOpts(c);
       $('gnForm').hidden = false; $('gnDone').hidden = true;
       $('gnGo').disabled = false; $('gnGo').textContent = 'Keep me posted'; $('gnMsg').textContent = '';
       wrap.classList.add('on');

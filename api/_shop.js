@@ -24,7 +24,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Off White', 'Black'] },
     colourPhotos: { 'Off White': '/img/shop/hamper-uhaul-tee-white-front.jpg', 'Black': '/img/shop/hamper-uhaul-tee-black-front.jpg' },
-    stock: { 'M|Off White': 2, 'L|Off White': 4, 'XL|Off White': 4, 'M|Black': 2, 'L|Black': 3, 'XL|Black': 3 },
+    stock: { 'M|Off White': 1, 'L|Off White': 4, 'XL|Off White': 4, 'M|Black': 2, 'L|Black': 3, 'XL|Black': 3 },
   },
   {
     id: 'gfp-nwa-tee',
@@ -48,7 +48,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Faded Burgundy', 'Faded Navy'] },
     colourPhotos: { 'Faded Burgundy': '/img/shop/hamper-secret-spot-tee-burgundy-front.jpg', 'Faded Navy': '/img/shop/hamper-secret-spot-tee-navy-front.jpg' },
-    stock: { 'M|Faded Burgundy': 3, 'L|Faded Burgundy': 4, 'XL|Faded Burgundy': 4, 'M|Faded Navy': 2, 'L|Faded Navy': 2, 'XL|Faded Navy': 4 },
+    stock: { 'M|Faded Burgundy': 3, 'L|Faded Burgundy': 3, 'XL|Faded Burgundy': 4, 'M|Faded Navy': 2, 'L|Faded Navy': 2, 'XL|Faded Navy': 4 },
   },
   {
     id: 'gfp-logo-tee-new',

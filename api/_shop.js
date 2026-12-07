@@ -36,7 +36,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Faded Coal', 'Faded Eucalyptus'] },
     colourPhotos: { 'Faded Coal': '/img/shop/hamper-nwa-tee-coal-front.jpg', 'Faded Eucalyptus': '/img/shop/hamper-nwa-tee-eucalyptus-front.jpg' },
-    stock: { 'M|Faded Coal': 2, 'L|Faded Coal': 3, 'XL|Faded Coal': 4, 'M|Faded Eucalyptus': 1, 'L|Faded Eucalyptus': 1, 'XL|Faded Eucalyptus': 2 },
+    stock: { 'M|Faded Coal': 2, 'L|Faded Coal': 1, 'XL|Faded Coal': 4, 'M|Faded Eucalyptus': 1, 'L|Faded Eucalyptus': 1, 'XL|Faded Eucalyptus': 2 },
   },
   {
     id: 'gfp-secret-spot-tee',

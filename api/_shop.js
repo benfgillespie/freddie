@@ -24,7 +24,7 @@ export const PRODUCTS = [
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Off White', 'Black'] },
     colourPhotos: { 'Off White': '/img/shop/hamper-uhaul-tee-white-front.jpg', 'Black': '/img/shop/hamper-uhaul-tee-black-front.jpg' },
-    stock: { 'M|Off White': 2, 'L|Off White': 4, 'XL|Off White': 4, 'M|Black': 2, 'L|Black': 4, 'XL|Black': 4 },
+    stock: { 'M|Off White': 2, 'L|Off White': 4, 'XL|Off White': 4, 'M|Black': 2, 'L|Black': 3, 'XL|Black': 3 },
   },
   {
     id: 'gfp-nwa-tee',
@@ -59,7 +59,7 @@ export const PRODUCTS = [
     description: 'The GFP logo tee.',
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'] },
-    stock: { M: 3, L: 3, XL: 2 },
+    stock: { M: 3, L: 3, XL: 1 },
   },
   {
     id: 'gfp-generic-foiling-cap',

@@ -96,6 +96,7 @@ export default async function handler(req, res) {
     'line_items[0][price_data][product_data][images][0]': `${origin}${includedProduct.images[0]}`,
   });
   region.countries.forEach((c, i) => form.append(`shipping_address_collection[allowed_countries][${i}]`, c));
+  form.append('phone_number_collection[enabled]', 'true');
   extraLines.forEach(({ product, qty, label }, i) => {
     const idx = i + 1;
     form.append(`line_items[${idx}][quantity]`, String(qty));

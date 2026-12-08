@@ -60,6 +60,7 @@ export default async function handler(req, res) {
     'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'gbp',
   });
   region.countries.forEach((c, i) => form.append(`shipping_address_collection[allowed_countries][${i}]`, c));
+  form.append('phone_number_collection[enabled]', 'true');
   [...lines.values()].forEach(({ product, qty, label }, i) => {
     form.append(`line_items[${i}][quantity]`, String(qty));
     form.append(`line_items[${i}][price_data][currency]`, 'gbp');

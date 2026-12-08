@@ -7,6 +7,7 @@ const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605
 
 // Optional per-issue tweaks, keyed by the original send date (YYYY-MM-DD)
 const ISSUE_EXTRAS = {
+  '2026-12-04': { title: 'Newsletter #12' },
   '2026-10-06': { title: 'Kernow Foil Classic 2026: Sun, Swell, and Ryan’s All-Nighters' },
   '2026-09-18': { title: 'AWSI Debrief: Quiet Wind, Loud Industry' },
   '2026-06-04': { title: 'Where We’ve Been: Parawing Sessions and Liam’s ‘Minor’ Reno' },
@@ -47,7 +48,8 @@ export default async function handler(req, res) {
           number: number || issues.length + 1,
           date: c.date,
           subject: c.subject,
-          title: extras.title || null,
+          // No hand-written title yet? Use the subject line minus "Generic Foiling Newsletter #12"
+          title: extras.title || c.subject.replace(/\s*[-–—:|]?\s*Generic Foiling Newsletter\s*#?\d*\s*[-–—:|]?\s*/i, ' ').replace(/^\s*[-–—:|]\s*|\s*[-–—:|]\s*$/g, '').trim() || null,
           excerpt: excerpt(issue.text),
           image: issue.leadImage,
           html: issue.html,

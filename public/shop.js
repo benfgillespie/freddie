@@ -21,6 +21,9 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(basket)); } catch (e) {} };
   const inBasket = (id, choice) => basket.find(i => i.id === id && variantKey(products.find(p => p.id === id), i.choice) === variantKey(products.find(p => p.id === id), choice));
 
+  // Reduced items show the old price crossed out next to the new one
+  const priceHtml = p => p.wasPrice ? `<span class="price-was">${money(p.wasPrice)}</span> ${money(p.price)} <span class="price-flag">Reduced</span>` : money(p.price);
+
   const productUrl = p => '/product?id=' + encodeURIComponent(p.id);
 
   // ---- Product cards (shop page) ----
@@ -44,7 +47,7 @@
           <div class="product-body">
             <div class="product-top">
               <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
-              <span class="product-price">${money(p.price)}</span>
+              <span class="product-price">${priceHtml(p)}</span>
             </div>
             <p>${esc(p.description)}</p>
             <a class="more-link" href="${productUrl(p)}">More details &amp; photos &rarr;</a>
@@ -58,6 +61,7 @@
   // The photo that fades in when you hover a card: a worn shot for the tee cut-outs,
   // otherwise the next photo (never the size guide)
   function hoverPhoto(p) {
+    if (p.hover) return p.hover; // a hand-picked wearing photo
     const others = p.images.filter(src => src !== p.images[0] && !src.includes('size-guide'));
     const cutout = src => src.endsWith('.webp');
     return cutout(p.images[0]) ? others.find(src => !cutout(src)) : (others.find(cutout) || others[0]);
@@ -138,11 +142,11 @@
       </div>
       <div class="product-info js-product" data-id="${esc(p.id)}">
         <h1>${esc(p.name)}</h1>
-        <div class="product-price">${money(p.price)}</div>
+        <div class="product-price">${priceHtml(p)}</div>
         <p class="product-description">${esc(p.description)}</p>
         ${p.fit ? `<p class="product-fit"><strong>Fit:</strong> ${esc(p.fit)}</p>` : ''}
         ${buyControls(p)}
-        <p class="product-postage">Postage from £3.50 in the UK. We also post to Europe, the USA, Australia and New Zealand. <a href="/shop-terms.html">Postage &amp; returns</a></p>
+        <p class="product-postage">Postage from £3 in the UK. We also post to Europe, the USA, Australia and New Zealand. <a href="/shop-terms.html">Postage &amp; returns</a></p>
       </div>`;
     detail.querySelectorAll('.product-thumbs button').forEach(b => b.addEventListener('click', () => showPhoto(b.dataset.src)));
     setupZoom(p);
@@ -309,7 +313,9 @@
     }).join('');
     const subtotal = basket.reduce((t, i) => t + products.find(p => p.id === i.id).price * i.qty, 0);
     const region = shipping.find(r => r.id === regionSelect.value) || shipping[0];
-    const postage = count >= 3 ? region.large : region.small;
+    // Large-letter rate for up to 2 tees plus flat extras; a hat, coffee or 3+ tees needs a small parcel
+    const qtyOf = c => basket.reduce((n, i) => n + (products.find(p => p.id === i.id).post === c ? i.qty : 0), 0);
+    const postage = (qtyOf('parcel') === 0 && qtyOf('tee') <= 2 && qtyOf('flat') <= 6) ? region.small : region.large;
     drawer.querySelector('.basket-subtotal').textContent = money(subtotal);
     drawer.querySelector('.basket-postage').textContent = money(postage);
     drawer.querySelector('.basket-total').textContent = money(subtotal + postage);

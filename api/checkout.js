@@ -1,6 +1,6 @@
 // Turns a basket into a Stripe Checkout page. Prices, stock and postage come from _shop.js,
 // never from the browser. Needs STRIPE_SECRET_KEY set in Vercel (Ben).
-import { PRODUCTS, SHIPPING, postageFor, variantKey, promoSurcharge } from './_shop.js';
+import { PRODUCTS, SHIPPING, shopPostage, variantKey, promoSurcharge } from './_shop.js';
 import { loadSold, stockLeft } from './_stock.js';
 
 // The order goes to Stripe as JSON in one metadata value, which is capped at 500 characters
@@ -56,7 +56,7 @@ export default async function handler(req, res) {
     cancel_url: `${origin}/shop.html?order=cancelled`,
     'shipping_options[0][shipping_rate_data][display_name]': `${region.label} postage`,
     'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
-    'shipping_options[0][shipping_rate_data][fixed_amount][amount]': String(postageFor(region, itemCount)),
+    'shipping_options[0][shipping_rate_data][fixed_amount][amount]': String(shopPostage(region, [...lines.values()].map(l => ({ post: l.product.post, qty: l.qty })))),
     'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'gbp',
   });
   region.countries.forEach((c, i) => form.append(`shipping_address_collection[allowed_countries][${i}]`, c));

@@ -18,7 +18,7 @@ export const PRODUCTS = [
     id: 'gfp-uhaul-tee',
     name: 'Uhaul Truck tee',
     price: 3000,
-    hamperOnly: true,
+    hamperOnly: true, shopToo: true, // also on sale in the normal shop
     images: ['/img/shop/hamper-uhaul-tee-white-front.jpg', '/img/shop/hamper-uhaul-tee-black-front.jpg', '/img/shop/hamper-uhaul-tee-white-back.jpg', '/img/shop/hamper-uhaul-tee-black-back.jpg'],
     description: 'The Uhaul Truck tee.',
     fit: 'Regular',
@@ -30,7 +30,7 @@ export const PRODUCTS = [
     id: 'gfp-nwa-tee',
     name: 'NWA tee',
     price: 3500,
-    hamperOnly: true,
+    hamperOnly: true, shopToo: true, // also on sale in the normal shop
     images: ['/img/shop/hamper-nwa-tee-coal-front.jpg', '/img/shop/hamper-nwa-tee-eucalyptus-front.jpg', '/img/shop/hamper-nwa-tee-coal-back.jpg', '/img/shop/hamper-nwa-tee-eucalyptus-back.jpg'],
     description: 'The NWA tee.',
     fit: 'Regular',
@@ -42,7 +42,7 @@ export const PRODUCTS = [
     id: 'gfp-secret-spot-tee',
     name: 'Secret Spot tee',
     price: 3000,
-    hamperOnly: true,
+    hamperOnly: true, shopToo: true, // also on sale in the normal shop
     images: ['/img/shop/hamper-secret-spot-tee-burgundy-front.jpg', '/img/shop/hamper-secret-spot-tee-navy-front.jpg', '/img/shop/hamper-secret-spot-tee-burgundy-back.jpg', '/img/shop/hamper-secret-spot-tee-navy-back.jpg'],
     description: 'The Secret Spot tee.',
     fit: 'Regular',
@@ -54,7 +54,7 @@ export const PRODUCTS = [
     id: 'gfp-logo-tee-new',
     name: 'GFP logo tee',
     price: 2500,
-    hamperOnly: true,
+    hamperOnly: true, shopToo: true, // also on sale in the normal shop
     images: ['/img/shop/hamper-logo-tee-black-front.jpg', '/img/shop/hamper-logo-tee-black-back.jpg'],
     description: 'The GFP logo tee.',
     fit: 'Regular',
@@ -65,7 +65,7 @@ export const PRODUCTS = [
     id: 'gfp-generic-foiling-cap',
     name: 'Generic Foiling cap',
     price: 2500,
-    hamperOnly: true,
+    hamperOnly: true, shopToo: true, // also on sale in the normal shop
     images: ['/img/shop/hamper-gf-cap-wine-front.jpg', '/img/shop/hamper-gf-cap-navywhite-front.jpg', '/img/shop/hamper-gf-cap-greenblue-front.jpg', '/img/shop/hamper-gf-cap-navyyellow-front.jpg', '/img/shop/hamper-gf-cap-black-front.jpg'],
     description: 'The Generic Foiling 5-panel camp cap.',
     options: { Colour: ['Wine & Black', 'Navy & White', 'Grey, Blue & Green', 'Navy & Yellow', 'Black'] },
@@ -76,7 +76,7 @@ export const PRODUCTS = [
     id: 'gfp-podcast-cap',
     name: 'GFP Podcast cap',
     price: 2500,
-    hamperOnly: true,
+    hamperOnly: true, shopToo: true, // also on sale in the normal shop
     images: ['/img/shop/hamper-podcast-cap-wine-front.jpg', '/img/shop/hamper-podcast-cap-navywhite-front.jpg', '/img/shop/hamper-podcast-cap-greenblue-front.jpg', '/img/shop/hamper-podcast-cap-navyyellow-front.jpg', '/img/shop/hamper-podcast-cap-black-front.jpg'],
     description: 'The GFP Podcast 5-panel camp cap.',
     options: { Colour: ['Wine & Black', 'Navy & White', 'Grey, Blue & Green', 'Navy & Yellow', 'Black'] },
@@ -85,13 +85,15 @@ export const PRODUCTS = [
   },
   {
     id: 'gfp-coffee-bag',
-    name: 'Extra coffee bag',
+    name: 'GFP Artisan Coffee',
+    hamperName: 'Add another bag of coffee', // what the hamper's extras list calls it
+    extraName: 'Extra bag of coffee',        // in the hamper basket, summary and Stripe
     price: 1000,
     extraPrice: 800, // normally £10, £8 with a hamper
     maxPerOrder: 3,  // keeps the parcel under the 2kg small-parcel limit
-    hamperOnly: true,
+    hamperOnly: true, shopToo: true, // also on sale in the normal shop
     images: ['/img/shop/hamper-coffee-studio.jpg', '/img/shop/hamper-coffee-outdoor.jpg'],
-    description: 'GFP Signature Blend coffee, 200g of great tasting artisan coffee beans.',
+    description: 'No Shit, this is really good. GFP Signature Blend coffee, 200g of great tasting artisan coffee beans.',
     fit: '',
     options: { Size: ['200g'] },
     stock: { '200g': 9999 }, // plenty: no count kept
@@ -100,7 +102,7 @@ export const PRODUCTS = [
   {
     id: 'gfp-mens-logo-tee',
     name: 'Mens GFP logo tee',
-    price: 2500,
+    price: 2000, wasPrice: 2500, // shown as 'reduced from' extraPrice: 2000, // keeps the hamper extra at £20 (was £25 less £5)
     hamperExtra: true, // can also be added to the Christmas hamper as an extra
     images: ['/img/shop/gfp-tee-blue.webp', '/img/shop/gfp-tee-black.webp', '/img/shop/worn-blue-tee.webp', '/img/shop/worn-recording.jpg', '/img/shop/worn-dinner.jpg',
       '/img/shop/worn-truck.jpg', '/img/shop/worn-flitelab.jpg', '/img/shop/worn-reading.jpg', '/img/shop/worn-awsi-chat.jpg', '/img/shop/size-guide.jpg'],
@@ -113,7 +115,7 @@ export const PRODUCTS = [
   {
     id: 'gfp-wang-lordz-tee',
     name: 'Mens Wang Lordz logo tee',
-    price: 2500,
+    price: 2000, wasPrice: 2500, // shown as 'reduced from' extraPrice: 2000, // keeps the hamper extra at £20 (was £25 less £5)
     hamperExtra: true, // can also be added to the Christmas hamper as an extra
     images: ['/img/shop/wang-lordz-black.webp', '/img/shop/wang-lordz-blue.webp', '/img/shop/wang-lordz-lilac.webp', '/img/shop/worn-awsi-chat.jpg',
       '/img/shop/worn-reading.jpg', '/img/shop/worn-flitelab.jpg', '/img/shop/worn-truck.jpg', '/img/shop/worn-dinner.jpg', '/img/shop/worn-recording.jpg', '/img/shop/size-guide.jpg'],
@@ -126,7 +128,7 @@ export const PRODUCTS = [
   {
     id: 'gfp-beanie',
     name: 'The Famous GFP Beanie',
-    price: 1200,
+    price: 1000, wasPrice: 1200, // shown as 'reduced from'
     images: ['/img/shop-beanie.jpg', '/img/shop/beanie-1.jpg', '/img/shop/beanie-2.jpg', '/img/shop/beanie-3.jpg', '/img/shop/beanie-4.jpg'],
     description: 'Just in time for Christmas – the best present a foiler could ever hope for! Our first range of headwear – simple, subtle, stylish….. how could you resist?!',
     options: { Colour: ['Chocolate', 'Charcoal', 'Navy', 'Burgundy'] },
@@ -136,12 +138,32 @@ export const PRODUCTS = [
   {
     id: 'gfp-womens-logo-tee',
     name: 'Womens GFP logo tee',
-    price: 2500,
+    price: 2000, wasPrice: 2500, // shown as 'reduced from'
     images: ['/img/shop-womens-gfp-tee.jpg', '/img/shop/womens-tee.webp', '/img/shop/size-guide.jpg'],
     description: 'Ladies – Represent the spirit of GFP everywhere you go with the simple Orchid coloured logo tee! Relaxed fit, heavy weight 280 GSM 100% carded cotton, preshrunk.',
     fit: 'Relaxed',
     options: { Size: ['Small', 'Medium'] },
     stock: { Small: 1 },
+  },
+  {
+    id: 'gfp-stickers',
+    name: 'GFP sticker pack',
+    price: 300,
+    images: ['/img/shop/hamper-inc-stickers.jpg'],
+    description: 'Three GFP stickers for the board, the van or the fridge: Finger Blaster, the GFP logo and Wang Lordz.',
+    fit: '',
+    options: { Pack: ['3 stickers'] },
+    stock: { '3 stickers': 9999 }, // TODO: set the real count before this goes live
+  },
+  {
+    id: 'gfp-air-freshener',
+    name: 'GFP air freshener',
+    price: 300,
+    images: ['/img/shop/hamper-inc-airfreshener.jpg', '/img/shop/air-freshener-van.jpg'],
+    description: 'Our black, heart-shaped GFP air freshener, to signify Freddie\u2019s love of foiling. Hang it in the van.',
+    fit: '',
+    options: { Pack: ['Black heart'] },
+    stock: { 'Black heart': 9999 }, // TODO: set the real count before this goes live
   },
 ];
 
@@ -152,20 +174,25 @@ const LOOK = n => `/img/shop/hamper-crew-${n}.jpg?v=3`;
 const RANGE_EXTRAS = {
   'gfp-uhaul-tee': {
     swatches: { 'Off White': '#efece4', 'Black': '#141414' },
+    hover: LOOK(2),
     lookbook: { card: LOOK(2), 'Black': [LOOK(2), LOOK(7), LOOK(4), LOOK(1)], 'Off White': null },
   },
   'gfp-nwa-tee': {
     swatches: { 'Faded Coal': '#3d3e40', 'Faded Eucalyptus': '#9a9a86' },
+    hover: LOOK(3),
     lookbook: { card: LOOK(3), 'Faded Eucalyptus': [LOOK(3), LOOK(1)], 'Faded Coal': null },
   },
   'gfp-secret-spot-tee': {
     swatches: { 'Faded Burgundy': '#8b4650', 'Faded Navy': '#566078' },
+    hover: LOOK(5),
     lookbook: { card: LOOK(5), 'Faded Navy': [LOOK(5), LOOK(1)], 'Faded Burgundy': null },
   },
   'gfp-logo-tee-new': {
+    hover: '/img/shop/hamper-logo-worn-1.jpg?v=1',
     lookbook: { card: '/img/shop/hamper-logo-worn-1.jpg?v=1', worn: ['/img/shop/hamper-logo-worn-1.jpg?v=1', '/img/shop/hamper-logo-worn-2.jpg?v=2', '/img/shop/hamper-logo-worn-3.jpg?v=1', '/img/shop/hamper-logo-worn-4.jpg?v=1'] },
   },
   'gfp-generic-foiling-cap': {
+    hover: '/img/shop/generic-foiling-cap-worn.jpg', // Liam in the wine and black one, from the podcast banner
     swatches: {
       'Wine & Black': 'linear-gradient(135deg, #6e2347 50%, #1d2748 50%)',
       'Navy & White': 'linear-gradient(135deg, #1d2a4a 50%, #f2f2f2 50%)',
@@ -175,6 +202,7 @@ const RANGE_EXTRAS = {
     },
   },
   'gfp-podcast-cap': {
+    hover: LOOK(6), // Freddie wearing the navy and white one
     swatches: {
       'Wine & Black': 'linear-gradient(135deg, #6e2347 50%, #1d2748 50%)',
       'Navy & White': 'linear-gradient(135deg, #1d2a4a 50%, #f2f2f2 50%)',
@@ -189,16 +217,17 @@ const RANGE_EXTRAS = {
 };
 for (const p of PRODUCTS) Object.assign(p, RANGE_EXTRAS[p.id] || {});
 
-// Postage per order, in pence. "small" is up to 2 items, "large" is 3 or more.
+// Postage per order, in pence (Royal Mail Tracked). "small" is the large-letter rate: up to 2 tees,
+// plus any stickers / air fresheners. "large" is the small-parcel rate: a hat, coffee, or 3+ tees.
 export const SHIPPING = [
-  { id: 'uk', label: 'UK', small: 350, large: 500, countries: ['GB'] },
+  { id: 'uk', label: 'UK', small: 300, large: 400, countries: ['GB'] },
   {
     id: 'europe', label: 'Europe', small: 1200, large: 1500,
     countries: ['IE', 'FR', 'DE', 'ES', 'PT', 'IT', 'NL', 'BE', 'LU', 'AT', 'CH', 'DK', 'SE', 'NO', 'FI', 'IS',
       'PL', 'CZ', 'SK', 'HU', 'SI', 'HR', 'GR', 'CY', 'MT', 'EE', 'LV', 'LT', 'RO', 'BG', 'MC', 'GI'],
   },
-  { id: 'usa', label: 'USA', small: 1200, large: 1500, countries: ['US'] },
-  { id: 'aus-nz', label: 'Australia / New Zealand', small: 1500, large: 1800, countries: ['AU', 'NZ'] },
+  { id: 'usa', label: 'USA', small: 1800, large: 2500, countries: ['US'] },
+  { id: 'aus-nz', label: 'Australia / New Zealand', small: 2000, large: 2500, countries: ['AU', 'NZ'] },
 ];
 
 // The Christmas hamper has its own flat postage (Royal Mail Tracked), whatever is in the box.
@@ -224,3 +253,16 @@ export const variantKey = (product, choice) =>
 export const stockFor = (product, choice) => product.stock[variantKey(product, choice)] || 0;
 
 export const postageFor = (region, itemCount) => (itemCount >= 3 ? region.large : region.small);
+
+// How an item travels: 'tee' (tees and beanies) fits a large letter, two at most; 'flat' (stickers, air fresheners)
+// slips in alongside, and anything else (hats, coffee) needs the small parcel.
+const FLAT_ITEMS = ['gfp-stickers', 'gfp-air-freshener'];
+export const postClassOf = p => (p.id.includes('-tee') || p.id === 'gfp-beanie' ? 'tee' : FLAT_ITEMS.includes(p.id) ? 'flat' : 'parcel');
+for (const p of PRODUCTS) p.post = postClassOf(p);
+
+// Shop postage for a basket of [{ post, qty }]: large letter if it is only tees (2 max) and flat extras
+export function shopPostage(region, lines) {
+  const count = c => lines.filter(l => l.post === c).reduce((n, l) => n + l.qty, 0);
+  const letter = count('parcel') === 0 && count('tee') <= 2 && count('flat') <= 6;
+  return letter ? region.small : region.large;
+}

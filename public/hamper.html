@@ -661,7 +661,7 @@
           <div class="inc-item"><img src="/img/shop/hamper-inc-keyring.jpg?v=2" alt="Custom GFP keyrings" loading="lazy"><div class="inc-item-body"><h3>Custom keyring</h3><p>Made for the hamper.</p></div></div>
           <div class="inc-item"><img src="/img/shop/hamper-inc-holder.jpg" alt="The custom GFP earplug holder" loading="lazy"><div class="inc-item-body"><h3>Earplugs</h3><p>In a custom GFP holder, for your loved one to drown out the sound of our podcast as you listen. Use the holder for your nuts &lsquo;n&rsquo; bolts once you&rsquo;re done with them!</p></div></div>
           <div class="inc-item"><img src="/img/shop/hamper-inc-airfreshener.jpg" alt="The custom black heart-shaped GFP air freshener" loading="lazy" style="object-position:center 55%"><div class="inc-item-body"><h3>Air freshener</h3><p>Black, heart-shaped to signify Freddie&rsquo;s love of foiling.</p></div></div>
-          <div class="inc-item"><img src="/img/shop/hamper-inc-stickers.jpg?v=2" alt="GFP stickers: Tinger Blaster, the GFP logo and Wang Lordz" loading="lazy" style="object-fit:contain;background:#1a1a18"><div class="inc-item-body"><h3>Stickers</h3><p>For the board, the van or the fridge.</p></div></div>
+          <div class="inc-item"><img src="/img/shop/hamper-inc-stickers.jpg?v=2" alt="GFP stickers: Finger Blaster, the GFP logo and Wang Lordz" loading="lazy" style="object-fit:contain;background:#1a1a18"><div class="inc-item-body"><h3>Stickers</h3><p>For the board, the van or the fridge.</p></div></div>
         </div>
       </div>
     </section>
@@ -1090,7 +1090,7 @@
         h += `<div class="ex-pick-card${focused ? ' focused' : ''}${soldOut ? ' sold-out' : ''}"
                    onclick="${soldOut ? '' : `focusExtra('${p.id}')`}">
           <img class="ex-pick-img" src="${cardPhoto(p)}" alt="${p.name}" loading="lazy">
-          <div class="ex-pick-name">${p.name}<br><span style="color:var(--gold);font-size:10px;">${soldOut ? 'Sold out' : (p.extraPrice != null ? '<s style="opacity:.6">' + fmt(p.price) + '</s> ' : '') + fmt(ep)}</span></div>
+          <div class="ex-pick-name">${p.hamperName || p.name}<br><span style="color:var(--gold);font-size:10px;">${soldOut ? 'Sold out' : (p.extraPrice != null && p.extraPrice < p.price ? '<s style="opacity:.6">' + fmt(p.price) + '</s> ' : '') + fmt(ep)}</span></div>
         </div>`;
       });
       h += '</div>';
@@ -1174,7 +1174,7 @@
         h += `<div class="extra-row">
           <img class="ex-row-thumb" src="${thumb}" alt="${item.product.name}">
           <div class="ex-row-info">
-            <div class="ex-row-name">${item.product.name}</div>
+            <div class="ex-row-name">${item.product.extraName || item.product.name}</div>
             <div class="ex-row-variant">${lbl || ''}</div>
           </div>
           <div class="ex-row-qty">
@@ -1277,7 +1277,7 @@
         const il = variantLabel(item.product, item.choice);
         const safeKey = key.replace(/'/g, "\\'");
         extHtml += `<div class="sum-extra-row">
-          <span>${item.qty}&times; ${item.product.name}${il ? ' (' + il + ')' : ''}</span>
+          <span>${item.qty}&times; ${item.product.extraName || item.product.name}${il ? ' (' + il + ')' : ''}</span>
           <span style="display:flex;align-items:center;gap:6px;">
             ${fmt(lt)}
             <button class="sum-remove" onclick="removeExtra('${safeKey}')" title="Remove">&times;</button>

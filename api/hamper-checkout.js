@@ -102,7 +102,7 @@ export default async function handler(req, res) {
     form.append(`line_items[${idx}][quantity]`, String(qty));
     form.append(`line_items[${idx}][price_data][currency]`, 'gbp');
     form.append(`line_items[${idx}][price_data][unit_amount]`, String(extraPriceOf(product)));
-    form.append(`line_items[${idx}][price_data][product_data][name]`, `${product.name} – ${label}`);
+    form.append(`line_items[${idx}][price_data][product_data][name]`, `${product.extraName || product.name} – ${label}`);
     form.append(`line_items[${idx}][price_data][product_data][images][0]`, `${origin}${product.images[0]}`);
   });
 

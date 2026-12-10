@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     console.error('Sitemap: episodes unavailable', err);
   }
 
-  for (const product of PRODUCTS) {
+  for (const product of PRODUCTS.filter(p => !p.hamperOnly || p.shopToo)) {
     urls.push({ path: '/product?id=' + encodeURIComponent(product.id) });
   }
 

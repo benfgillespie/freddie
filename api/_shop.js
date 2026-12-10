@@ -153,7 +153,7 @@ export const PRODUCTS = [
     description: 'Three GFP stickers for the board, the van or the fridge: Finger Blaster, the GFP logo and Wang Lordz.',
     fit: '',
     options: { Pack: ['3 stickers'] },
-    stock: { '3 stickers': 9999 }, // TODO: set the real count before this goes live
+    stock: { '3 stickers': 9 },
   },
   {
     id: 'gfp-air-freshener',
@@ -163,7 +163,7 @@ export const PRODUCTS = [
     description: 'Our black, heart-shaped GFP air freshener, to signify Freddie\u2019s love of foiling. Hang it in the van.',
     fit: '',
     options: { Pack: ['Black heart'] },
-    stock: { 'Black heart': 9999 }, // TODO: set the real count before this goes live
+    stock: { 'Black heart': 50 },
   },
 ];
 

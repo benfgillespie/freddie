@@ -20,7 +20,7 @@ export const PRODUCTS = [
     price: 3000,
     hamperOnly: true, shopToo: true, // also on sale in the normal shop
     images: ['/img/shop/hamper-uhaul-tee-white-front.jpg', '/img/shop/hamper-uhaul-tee-black-front.jpg', '/img/shop/hamper-uhaul-tee-white-back.jpg', '/img/shop/hamper-uhaul-tee-black-back.jpg'],
-    description: 'The Uhaul Truck tee.',
+    description: 'We love this one. The Uhaul has been our home in the states for all 3 of our trips so far and it was only fair we integrated it into our latest merch! The pictures of this tee are a bit crap at the minute but we promise you it\u2019s snazzy!',
     fit: 'Regular',
     options: { Size: ['M', 'L', 'XL'], Colour: ['Off White', 'Black'] },
     colourPhotos: { 'Off White': '/img/shop/hamper-uhaul-tee-white-front.jpg', 'Black': '/img/shop/hamper-uhaul-tee-black-front.jpg' },

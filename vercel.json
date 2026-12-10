@@ -73,7 +73,7 @@
     },
     {
       "source": "/product/gfp-logo-tee",
-      "destination": "/product?id=gfp-mens-logo-tee",
+      "destination": "/shop",
       "permanent": true
     },
     {

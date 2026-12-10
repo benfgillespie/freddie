@@ -101,19 +101,6 @@ export const PRODUCTS = [
   },
   // ── Existing products ────────────────────────────────────────────────────
   {
-    id: 'gfp-mens-logo-tee',
-    name: 'Mens GFP logo tee',
-    price: 2000, wasPrice: 2500, extraPrice: 2000, // reduced from £25; hamper extra stays £20
-    hamperExtra: true, // can also be added to the Christmas hamper as an extra
-    images: ['/img/shop/gfp-tee-blue.webp', '/img/shop/gfp-tee-black.webp', '/img/shop/worn-blue-tee.webp', '/img/shop/worn-recording.jpg', '/img/shop/worn-dinner.jpg',
-      '/img/shop/worn-truck.jpg', '/img/shop/worn-flitelab.jpg', '/img/shop/worn-reading.jpg', '/img/shop/worn-awsi-chat.jpg', '/img/shop/size-guide.jpg'],
-    description: 'Represent the spirit of GFP everywhere you go with the simple logo tee.',
-    fit: 'Regular',
-    options: { Size: ['Small', 'Medium', 'Large', 'X Large'], Colour: ['Blue', 'Black'] },
-    colourPhotos: { Blue: '/img/shop/gfp-tee-blue.webp', Black: '/img/shop/gfp-tee-black.webp' },
-    stock: { 'X Large|Blue': 1, 'Large|Black': 0 },
-  },
-  {
     id: 'gfp-wang-lordz-tee',
     name: 'Mens Wang Lordz logo tee',
     price: 2000, wasPrice: 2500, extraPrice: 2000, // reduced from £25; hamper extra stays £20
@@ -214,8 +201,7 @@ const RANGE_EXTRAS = {
     },
     lookbook: { card: '/img/shop/hamper-podcast-cap-navywhite-front.jpg', 'Navy & White': null, 'Wine & Black': null, 'Grey, Blue & Green': null, 'Navy & Yellow': null, 'Black': null },
   },
-  'gfp-mens-logo-tee': { swatches: { 'Blue': '#5e7aa6', 'Black': '#141414' } },
-  'gfp-wang-lordz-tee': { swatches: { 'Blue': '#5e7aa6', 'Black': '#141414', 'Lilac': '#b4a3c8' } },
+  'gfp-wang-lordz-tee': { noWorn: true, swatches: { 'Blue': '#5e7aa6', 'Black': '#141414', 'Lilac': '#b4a3c8' } },
 };
 for (const p of PRODUCTS) Object.assign(p, RANGE_EXTRAS[p.id] || {});
 

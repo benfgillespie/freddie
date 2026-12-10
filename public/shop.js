@@ -35,6 +35,7 @@
 
   // Tees and caps lead with a photo of them being worn; the hanging photo fades in on hover
   function wornPhoto(p) {
+    if (p.noWorn) return null; // hard to see in the worn photos, so lead with the tee itself
     if (p.wornCard) return p.wornCard;
     const cutout = src => src.endsWith('.webp');
     return cutout(p.images[0]) ? p.images.find(src => src !== p.images[0] && !cutout(src) && !src.includes('size-guide')) : null;

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="gfp.css?v=23">
+  <link rel="stylesheet" href="gfp.css?v=24">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9ZZ6R32H7"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P9ZZ6R32H7');</script>
   <style>
@@ -91,7 +91,6 @@
           <div class="hamper-promo-img" role="img" aria-label="Freddie, Guy and Liam in GFP tees"></div>
           <div class="hamper-promo-body">
             <div class="eyebrow">New for Christmas</div>
-            <div class="hamper-promo-tag" id="beanieTag" hidden>First 8 orders get a free beanie<small id="beanieTagLeft"></small></div>
             <h2>The not-so-Christmassy Christmas hamper</h2>
             <p>A tee or cap of your choice, GFP coffee, a custom keyring, earplugs, an air freshener and stickers. All in one box, for &pound;50.</p>
             <span class="btn-gold">See the hamper</span>
@@ -209,18 +208,8 @@
 
   <script src="reviews.js?v=2"></script>
   <script src="banner-slides.js?v=2"></script>
-  <script>
-    (function () {
-      const tag = document.getElementById('beanieTag');
-      if (!tag) return;
-      fetch('/api/hamper-promo').then(r => r.json()).then(p => {
-        if (!p.active) return;
-        tag.hidden = false;
-      }).catch(() => {});
-    })();
-  </script>
   <script src="notify.js?v=2"></script>
-  <script src="shop.js?v=12"></script>
+  <script src="shop.js?v=16"></script>
 
   <script>
     // Mobile nav toggle

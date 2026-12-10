@@ -53,18 +53,3 @@ export async function recordSale(sessionId, items, extra = {}) {
   });
 }
 
-// How many paid hamper orders since `sinceIso` (only sales flagged as hamper orders count, so
-// tees bought in the shop don't use up the free beanies). Without the Blob token (local preview) it is 0.
-export async function countHamperOrders(sinceIso) {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return 0;
-  const since = new Date(sinceIso);
-  const blobs = [];
-  let cursor;
-  do {
-    const page = await list({ prefix: PREFIX, cursor });
-    blobs.push(...page.blobs.filter(b => new Date(b.uploadedAt) >= since));
-    cursor = page.hasMore ? page.cursor : undefined;
-  } while (cursor);
-  const sales = await Promise.all(blobs.map(b => fetch(b.url).then(r => r.json())));
-  return sales.filter(sale => sale.hamper).length;
-}

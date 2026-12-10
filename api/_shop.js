@@ -94,6 +94,7 @@ export const PRODUCTS = [
     hamperOnly: true, shopToo: true, // also on sale in the normal shop
     images: ['/img/shop/hamper-coffee-studio.jpg', '/img/shop/hamper-coffee-outdoor.jpg'],
     description: 'No Shit, this is really good. GFP Signature Blend coffee, 200g of great tasting artisan coffee beans.',
+    more: 'A little bit of fun for the Christmas period. We found some great tasting coffee and put our own little spin on it.', // extra chat, on the product page only
     fit: '',
     options: { Size: ['200g'] },
     stock: { '200g': 9999 }, // plenty: no count kept
@@ -102,7 +103,7 @@ export const PRODUCTS = [
   {
     id: 'gfp-mens-logo-tee',
     name: 'Mens GFP logo tee',
-    price: 2000, wasPrice: 2500, // shown as 'reduced from' extraPrice: 2000, // keeps the hamper extra at £20 (was £25 less £5)
+    price: 2000, wasPrice: 2500, extraPrice: 2000, // reduced from £25; hamper extra stays £20
     hamperExtra: true, // can also be added to the Christmas hamper as an extra
     images: ['/img/shop/gfp-tee-blue.webp', '/img/shop/gfp-tee-black.webp', '/img/shop/worn-blue-tee.webp', '/img/shop/worn-recording.jpg', '/img/shop/worn-dinner.jpg',
       '/img/shop/worn-truck.jpg', '/img/shop/worn-flitelab.jpg', '/img/shop/worn-reading.jpg', '/img/shop/worn-awsi-chat.jpg', '/img/shop/size-guide.jpg'],
@@ -115,7 +116,7 @@ export const PRODUCTS = [
   {
     id: 'gfp-wang-lordz-tee',
     name: 'Mens Wang Lordz logo tee',
-    price: 2000, wasPrice: 2500, // shown as 'reduced from' extraPrice: 2000, // keeps the hamper extra at £20 (was £25 less £5)
+    price: 2000, wasPrice: 2500, extraPrice: 2000, // reduced from £25; hamper extra stays £20
     hamperExtra: true, // can also be added to the Christmas hamper as an extra
     images: ['/img/shop/wang-lordz-black.webp', '/img/shop/wang-lordz-blue.webp', '/img/shop/wang-lordz-lilac.webp', '/img/shop/worn-awsi-chat.jpg',
       '/img/shop/worn-reading.jpg', '/img/shop/worn-flitelab.jpg', '/img/shop/worn-truck.jpg', '/img/shop/worn-dinner.jpg', '/img/shop/worn-recording.jpg', '/img/shop/size-guide.jpg'],
@@ -174,25 +175,25 @@ const LOOK = n => `/img/shop/hamper-crew-${n}.jpg?v=3`;
 const RANGE_EXTRAS = {
   'gfp-uhaul-tee': {
     swatches: { 'Off White': '#efece4', 'Black': '#141414' },
-    hover: LOOK(2),
+    wornCard: LOOK(2),
     lookbook: { card: LOOK(2), 'Black': [LOOK(2), LOOK(7), LOOK(4), LOOK(1)], 'Off White': null },
   },
   'gfp-nwa-tee': {
     swatches: { 'Faded Coal': '#3d3e40', 'Faded Eucalyptus': '#9a9a86' },
-    hover: LOOK(3),
+    wornCard: LOOK(3),
     lookbook: { card: LOOK(3), 'Faded Eucalyptus': [LOOK(3), LOOK(1)], 'Faded Coal': null },
   },
   'gfp-secret-spot-tee': {
     swatches: { 'Faded Burgundy': '#8b4650', 'Faded Navy': '#566078' },
-    hover: LOOK(5),
+    wornCard: LOOK(5),
     lookbook: { card: LOOK(5), 'Faded Navy': [LOOK(5), LOOK(1)], 'Faded Burgundy': null },
   },
   'gfp-logo-tee-new': {
-    hover: '/img/shop/hamper-logo-worn-1.jpg?v=1',
+    wornCard: '/img/shop/hamper-logo-worn-1.jpg?v=1',
     lookbook: { card: '/img/shop/hamper-logo-worn-1.jpg?v=1', worn: ['/img/shop/hamper-logo-worn-1.jpg?v=1', '/img/shop/hamper-logo-worn-2.jpg?v=2', '/img/shop/hamper-logo-worn-3.jpg?v=1', '/img/shop/hamper-logo-worn-4.jpg?v=1'] },
   },
   'gfp-generic-foiling-cap': {
-    hover: '/img/shop/generic-foiling-cap-worn.jpg', // Liam in the wine and black one, from the podcast banner
+    wornCard: '/img/shop/generic-foiling-cap-worn.jpg', // Liam in the wine and black one, from the podcast banner
     swatches: {
       'Wine & Black': 'linear-gradient(135deg, #6e2347 50%, #1d2748 50%)',
       'Navy & White': 'linear-gradient(135deg, #1d2a4a 50%, #f2f2f2 50%)',
@@ -202,7 +203,8 @@ const RANGE_EXTRAS = {
     },
   },
   'gfp-podcast-cap': {
-    hover: LOOK(6), // Freddie wearing the navy and white one
+    wornCard: LOOK(6), // Freddie wearing the navy and white one
+    wornPos: 'center top', // keep the whole cap in shot
     swatches: {
       'Wine & Black': 'linear-gradient(135deg, #6e2347 50%, #1d2748 50%)',
       'Navy & White': 'linear-gradient(135deg, #1d2a4a 50%, #f2f2f2 50%)',
@@ -235,10 +237,6 @@ export const HAMPER_SHIPPING = SHIPPING.map(r => ({
   ...r,
   ...({ uk: { small: 400, large: 400 }, europe: { small: 1500, large: 1500 }, usa: { small: 2500, large: 2500 }, 'aus-nz': { small: 2500, large: 2500 } }[r.id]),
 }));
-
-// "First 8 hamper orders get a free beanie": counted from startsAt (just after the refunded test order).
-// The note on the site disappears by itself once `limit` hamper orders have been paid.
-export const HAMPER_BEANIE_PROMO = { limit: 8, startsAt: '2026-11-30T15:35:01Z' };
 
 // What an extra costs next to a hamper: normally £5 off its shop price, unless it has its own extraPrice
 export const extraPriceOf = p => (p.extraPrice != null ? p.extraPrice : p.price - 500);

@@ -2,8 +2,7 @@
 // Accepts: { included: {id, choice}, extras: [{id, choice, qty}], region }
 // The hamper is a flat £50 line item; extras are priced at product.price - £5.
 // Stock is tracked the same way as /api/checkout (metadata[items] → stripe-webhook → blob).
-import { PRODUCTS, HAMPER_SHIPPING, HAMPER_BEANIE_PROMO, postageFor, variantKey, extraPriceOf, promoSurcharge } from './_shop.js';
-import { countHamperOrders } from './_stock.js';
+import { PRODUCTS, HAMPER_SHIPPING, postageFor, variantKey, extraPriceOf, promoSurcharge } from './_shop.js';
 import { loadSold, stockLeft } from './_stock.js';
 
 export default async function handler(req, res) {
@@ -69,10 +68,7 @@ export default async function handler(req, res) {
 
   // Build hamper description for the Stripe line item
   const incLabel = Object.keys(includedProduct.options || {}).map(n => includedChoice[n]).join(' / ');
-  // First N hamper orders get a free beanie: say so on the order so it gets packed
-  let freeBeanie = false;
-  try { freeBeanie = (await countHamperOrders(HAMPER_BEANIE_PROMO.startsAt)) < HAMPER_BEANIE_PROMO.limit; } catch (err) { console.error('Promo count failed:', err); }
-  const hamperDesc = `Includes: ${includedProduct.name}${incLabel ? ` (${incLabel})` : ''}, GFP Signature Blend coffee beans 200g, custom keyring, earplugs in custom holder, custom GFP air freshener, stickers${freeBeanie ? ' + FREE BEANIE (first 8 orders offer)' : ''}`;
+  const hamperDesc = `Includes: ${includedProduct.name}${incLabel ? ` (${incLabel})` : ''}, GFP Signature Blend coffee beans 200g, custom keyring, earplugs in custom holder, custom GFP air freshener, stickers`;
 
   const extraQty = extraLines.reduce((n, l) => n + l.qty, 0);
   const itemCount = 1 + extraQty;
@@ -81,7 +77,6 @@ export default async function handler(req, res) {
     mode: 'payment',
     'metadata[items]': JSON.stringify(order),
     'metadata[hamper]': '1',
-    'metadata[free_beanie]': freeBeanie ? '1' : '0',
     success_url: `${origin}/hamper.html?order=thanks`,
     cancel_url: `${origin}/hamper.html`,
     'shipping_options[0][shipping_rate_data][display_name]': `${region.label} postage`,

@@ -33,14 +33,22 @@
     return combos.find(c => stockFor(p, c) > 0) || combos[0];
   }
 
+  // Tees and caps lead with a photo of them being worn; the hanging photo fades in on hover
+  function wornPhoto(p) {
+    if (p.wornCard) return p.wornCard;
+    const cutout = src => src.endsWith('.webp');
+    return cutout(p.images[0]) ? p.images.find(src => src !== p.images[0] && !cutout(src) && !src.includes('size-guide')) : null;
+  }
+
   function renderProducts() {
     grid.innerHTML = products.map(p => {
+      const worn = wornPhoto(p);
       const soldOut = !Object.values(p.stock).some(n => n > 0);
       return `
         <article class="product js-product${soldOut ? ' is-sold-out' : ''}" data-id="${esc(p.id)}">
           <a class="product-media" href="${productUrl(p)}">
-            <img class="main-photo" src="${esc(p.images[0])}" alt="${esc(p.name)}" width="600" height="650" loading="lazy">
-            ${hoverPhoto(p) ? `<img class="hover-photo" src="${esc(hoverPhoto(p))}" alt="">` : ''}
+            <img class="main-photo" src="${esc(worn || p.images[0])}" alt="${esc(p.name)}" width="600" height="650" loading="lazy"${worn && p.wornPos ? ` style="object-position:${esc(p.wornPos)}"` : ''}>
+            ${(worn ? p.images[0] : hoverPhoto(p)) ? `<img class="hover-photo" src="${esc(worn ? p.images[0] : hoverPhoto(p))}" alt="">` : ''}
             ${soldOut ? '<div class="num">Sold out</div>' : ''}
             ${p.images.length > 1 ? `<span class="photo-count">${p.images.length} photos</span>` : ''}
           </a>
@@ -61,7 +69,6 @@
   // The photo that fades in when you hover a card: a worn shot for the tee cut-outs,
   // otherwise the next photo (never the size guide)
   function hoverPhoto(p) {
-    if (p.hover) return p.hover; // a hand-picked wearing photo
     const others = p.images.filter(src => src !== p.images[0] && !src.includes('size-guide'));
     const cutout = src => src.endsWith('.webp');
     return cutout(p.images[0]) ? others.find(src => !cutout(src)) : (others.find(cutout) || others[0]);
@@ -78,7 +85,7 @@
           <div class="option-group" data-option="${esc(name)}" data-value="">
             <span class="option-label">${esc(name)}<b class="option-picked"></b></span>
             <div class="option-choices">${values.map(v => name === 'Colour'
-              ? `<button type="button" class="opt opt-colour" data-v="${esc(v)}" style="--swatch:${SWATCH[v] || '#888'}" aria-label="${esc(v)}" title="${esc(v)}"></button>`
+              ? `<button type="button" class="opt opt-colour" data-v="${esc(v)}" style="--swatch:${(p.swatches && p.swatches[v]) || SWATCH[v] || '#888'}" aria-label="${esc(v)}" title="${esc(v)}"></button>`
               : `<button type="button" class="opt opt-size" data-v="${esc(v)}" aria-label="${esc(v)}">${esc(SIZE_LABEL[v] || v)}</button>`).join('')}</div>
           </div>`).join('')}
       </div>
@@ -112,7 +119,7 @@
     const src = (p.colourPhotos || {})[choiceOf(card).Colour];
     if (!src) return;
     if (detail && detail.contains(card)) showPhoto(src);
-    else card.closest('.product').querySelector('.product-media .main-photo').src = src;
+    else card.closest('.product').querySelector(wornPhoto(p) ? '.product-media .hover-photo' : '.product-media .main-photo').src = src;
   }
 
   function showPhoto(src) {
@@ -144,6 +151,7 @@
         <h1>${esc(p.name)}</h1>
         <div class="product-price">${priceHtml(p)}</div>
         <p class="product-description">${esc(p.description)}</p>
+        ${p.more ? `<p class="product-description">${esc(p.more)}</p>` : ''}
         ${p.fit ? `<p class="product-fit"><strong>Fit:</strong> ${esc(p.fit)}</p>` : ''}
         ${buyControls(p)}
         <p class="product-postage">Postage from £3 in the UK. We also post to Europe, the USA, Australia and New Zealand. <a href="/shop-terms.html">Postage &amp; returns</a></p>

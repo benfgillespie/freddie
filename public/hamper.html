@@ -666,20 +666,6 @@
       </div>
     </section>
 
-    <!-- First 8 orders get a free beanie (hides itself once the 8 are gone) -->
-    <section class="beanie-promo" id="beanieNote" hidden>
-      <div class="wrap">
-        <div class="beanie-card">
-          <img src="/img/shop/hamper-beanie.jpg" alt="Black beanies with Finger Blaster, Tails Make a Difference and Stay Fresh patches" loading="lazy">
-          <div>
-            <div class="beanie-eyebrow">Hamper bonus</div>
-            <h2>First 8 orders get a <span>free beanie</span></h2>
-            <p>A free beanie goes in the box with your hamper.</p>
-            <span class="beanie-left" id="beanieLeft"></span>
-          </div>
-        </div>
-      </div>
-    </section>
 
   </main>
 
@@ -1458,17 +1444,6 @@
       });
     })();
 
-    // "First 8 orders get a free beanie": the note shows until the 8 are gone
-    (function () {
-      const note = document.getElementById('beanieNote');
-      if (!note) return;
-      const local = ['localhost', '127.0.0.1'].includes(location.hostname);
-      const test = local ? new URLSearchParams(location.search).get('sold') : null;
-      fetch('/api/hamper-promo' + (test !== null ? '?sold=' + encodeURIComponent(test) : '')).then(r => r.json()).then(p => {
-        if (!p.active) { note.hidden = true; return; }
-        note.hidden = false;
-      }).catch(() => { note.hidden = true; });
-    })();
 
     // Click any "included" photo to see it big
     (function () {

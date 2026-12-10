@@ -204,7 +204,7 @@ export const SHIPPING = [
 // The Christmas hamper has its own flat postage (Royal Mail Tracked), whatever is in the box.
 export const HAMPER_SHIPPING = SHIPPING.map(r => ({
   ...r,
-  ...({ uk: { small: 400, large: 400 }, europe: { small: 1500, large: 1500 }, usa: { small: 2500, large: 2500 }, 'aus-nz': { small: 2000, large: 2000 } }[r.id]),
+  ...({ uk: { small: 400, large: 400 }, europe: { small: 1500, large: 1500 }, usa: { small: 2500, large: 2500 }, 'aus-nz': { small: 2500, large: 2500 } }[r.id]),
 }));
 
 // "First 8 hamper orders get a free beanie": counted from startsAt (just after the refunded test order).

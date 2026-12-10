@@ -352,8 +352,99 @@
   drawer.addEventListener('click', e => { if (e.target === drawer) closeBasket(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeBasket(); });
 
-  drawer.querySelector('.checkout-btn').addEventListener('click', async e => {
-    const btn = e.currentTarget;
+  // ---- "Don't you want Freddie to go to Maui?" pop-up, once per visit, before checkout ----
+  const isHat = p => p.id.endsWith('-cap') || p.id === 'gfp-beanie';
+  const isTee = p => p.id.includes('-tee');
+  const inStock = p => Object.values(p.stock).some(n => n > 0);
+  function suggestions() {
+    const ids = new Set(basket.map(i => i.id));
+    const have = fn => basket.some(i => fn(products.find(p => p.id === i.id)));
+    const free = products.filter(p => inStock(p) && !ids.has(p.id));
+    const hats = free.filter(isHat), tees = free.filter(isTee);
+    const small = free.filter(p => p.post === 'flat');
+    let list = [];
+    if (have(isTee) && !have(isHat)) list = hats.slice(0, 2);
+    else if (have(isHat) && !have(isTee)) list = tees.slice(0, 2);
+    else if (have(isTee) && have(isHat)) list = [];
+    else list = [...tees.slice(0, 1), ...hats.slice(0, 1)];
+    return [...list, ...small].slice(0, 4);
+  }
+
+  let nudgeShown = false;
+  try { nudgeShown = sessionStorage.getItem('gfp-nudge') === '1'; } catch (e) {}
+  const nudge = document.createElement('div');
+  nudge.className = 'order-thanks nudge-pop';
+  nudge.hidden = true;
+  nudge.innerHTML = `
+    <div class="order-thanks-box" role="dialog" aria-modal="true" aria-labelledby="nudgeTitle">
+      <button type="button" class="order-thanks-close" data-back aria-label="Back to my basket">&times;</button>
+      <div class="eyebrow">Hold on a second</div>
+      <h2 id="nudgeTitle">Are you sure you don&rsquo;t want to add something else?!</h2>
+      <p>Do you not want <b>Freddie to go to Maui</b> or something?</p>
+      <div class="nudge-list"></div>
+      <button type="button" class="btn-gold" data-go>No thanks, take me to checkout</button>
+    </div>`;
+  document.body.appendChild(nudge);
+
+  function renderNudge() {
+    const list = nudge.querySelector('.nudge-list');
+    list.innerHTML = suggestions().map(p => {
+      const start = firstAvailable(p);
+      const selects = Object.entries(p.options).filter(([, v]) => v.length > 1).map(([name, values]) => `
+        <select data-option="${esc(name)}" aria-label="${esc(name)}">${values.map(v => `<option${v === start[name] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`).join('');
+      return `
+        <div class="nudge-item" data-id="${esc(p.id)}">
+          <img src="${esc(wornPhoto(p) && !p.noWorn ? p.images[0] : p.images[0])}" alt="">
+          <div class="nudge-info"><strong>${esc(p.name)}</strong><span>${priceHtml(p)}</span>${selects}</div>
+          <button type="button" class="nudge-add">Add</button>
+        </div>`;
+    }).join('');
+    list.querySelectorAll('.nudge-item').forEach(row => {
+      const p = products.find(x => x.id === row.dataset.id);
+      const btn = row.querySelector('.nudge-add');
+      const choice = () => {
+        const c = {};
+        Object.entries(p.options).forEach(([n, v]) => { const s = row.querySelector(`select[data-option="${n}"]`); c[n] = s ? s.value : v[0]; });
+        return c;
+      };
+      const check = () => {
+        const left = stockFor(p, choice()) - ((inBasket(p.id, choice()) || {}).qty || 0);
+        btn.disabled = left <= 0;
+        btn.textContent = stockFor(p, choice()) === 0 ? 'Sold out' : left <= 0 ? 'Added ✓' : 'Add';
+      };
+      row.querySelectorAll('select').forEach(s => s.addEventListener('change', check));
+      btn.addEventListener('click', () => {
+        const c = choice();
+        const line = inBasket(p.id, c);
+        if (line) line.qty += 1; else basket.push({ id: p.id, choice: c, qty: 1 });
+        save(); renderBasket();
+        document.querySelectorAll('.js-product').forEach(card => refresh(card, products.find(x => x.id === card.dataset.id)));
+        check();
+        btn.textContent = 'Added ✓';
+        nudge.querySelector('[data-go]').textContent = 'Done, take me to checkout';
+      });
+      check();
+    });
+    nudge.querySelector('[data-go]').textContent = 'No thanks, take me to checkout';
+  }
+  const closeNudge = () => { nudge.hidden = true; };
+  nudge.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', closeNudge));
+  nudge.addEventListener('click', e => { if (e.target === nudge) closeNudge(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !nudge.hidden) closeNudge(); });
+  nudge.querySelector('[data-go]').addEventListener('click', e => { closeNudge(); startCheckout(drawer.querySelector('.checkout-btn')); });
+
+  drawer.querySelector('.checkout-btn').addEventListener('click', e => {
+    if (!nudgeShown && suggestions().length) {
+      nudgeShown = true;
+      try { sessionStorage.setItem('gfp-nudge', '1'); } catch (err) {}
+      renderNudge();
+      nudge.hidden = false;
+      return;
+    }
+    startCheckout(e.currentTarget);
+  });
+
+  async function startCheckout(btn) {
     btn.disabled = true;
     btn.textContent = 'Opening checkout…';
     message.textContent = '';
@@ -371,7 +462,7 @@
     }
     btn.disabled = false;
     btn.textContent = 'Checkout';
-  });
+  }
 
   // Coming back from Stripe
   const order = new URLSearchParams(location.search).get('order');

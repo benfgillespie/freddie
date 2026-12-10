@@ -154,7 +154,7 @@
         ${p.more ? `<p class="product-description">${esc(p.more)}</p>` : ''}
         ${p.fit ? `<p class="product-fit"><strong>Fit:</strong> ${esc(p.fit)}</p>` : ''}
         ${buyControls(p)}
-        <p class="product-postage">Postage from £3 in the UK. We also post to Europe, the USA, Australia and New Zealand. <a href="/shop-terms.html">Postage &amp; returns</a></p>
+        <p class="product-postage">Postage from £1.55 in the UK. We also post to Europe, the USA, Australia and New Zealand. <a href="/shop-terms.html">Postage &amp; returns</a></p>
       </div>`;
     detail.querySelectorAll('.product-thumbs button').forEach(b => b.addEventListener('click', () => showPhoto(b.dataset.src)));
     setupZoom(p);
@@ -323,7 +323,8 @@
     const region = shipping.find(r => r.id === regionSelect.value) || shipping[0];
     // Large-letter rate for up to 2 tees plus flat extras; a hat, coffee or 3+ tees needs a small parcel
     const qtyOf = c => basket.reduce((n, i) => n + (products.find(p => p.id === i.id).post === c ? i.qty : 0), 0);
-    const postage = (qtyOf('parcel') === 0 && qtyOf('tee') <= 2 && qtyOf('flat') <= 6) ? region.small : region.large;
+    const letter = qtyOf('parcel') === 0 && qtyOf('tee') <= 2 && qtyOf('flat') <= 6;
+    const postage = letter && qtyOf('tee') === 0 && region.flat != null ? region.flat : letter ? region.small : region.large; // stickers / air fresheners alone: 2nd class letter
     drawer.querySelector('.basket-subtotal').textContent = money(subtotal);
     drawer.querySelector('.basket-postage').textContent = money(postage);
     drawer.querySelector('.basket-total').textContent = money(subtotal + postage);

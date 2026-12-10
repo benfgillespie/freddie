@@ -222,7 +222,7 @@ for (const p of PRODUCTS) Object.assign(p, RANGE_EXTRAS[p.id] || {});
 // Postage per order, in pence (Royal Mail Tracked). "small" is the large-letter rate: up to 2 tees,
 // plus any stickers / air fresheners. "large" is the small-parcel rate: a hat, coffee, or 3+ tees.
 export const SHIPPING = [
-  { id: 'uk', label: 'UK', small: 300, large: 400, countries: ['GB'] },
+  { id: 'uk', label: 'UK', small: 300, large: 400, flat: 155, countries: ['GB'] }, // flat: stickers and air fresheners only go 2nd class large letter
   {
     id: 'europe', label: 'Europe', small: 1200, large: 1500,
     countries: ['IE', 'FR', 'DE', 'ES', 'PT', 'IT', 'NL', 'BE', 'LU', 'AT', 'CH', 'DK', 'SE', 'NO', 'FI', 'IS',
@@ -262,5 +262,6 @@ for (const p of PRODUCTS) p.post = postClassOf(p);
 export function shopPostage(region, lines) {
   const count = c => lines.filter(l => l.post === c).reduce((n, l) => n + l.qty, 0);
   const letter = count('parcel') === 0 && count('tee') <= 2 && count('flat') <= 6;
+  if (letter && count('tee') === 0 && region.flat != null) return region.flat; // only stickers / air fresheners
   return letter ? region.small : region.large;
 }

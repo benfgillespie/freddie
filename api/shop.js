@@ -6,7 +6,7 @@ import { loadSold, withLiveStock } from './_stock.js';
 function withWornPhotos(p) {
   const lb = p.lookbook;
   if (!lb) return p;
-  const worn = [lb.worn, ...Object.entries(lb).filter(([k]) => k !== 'card' && k !== 'worn').map(([, v]) => v)]
+  const worn = [p.shopWorn, lb.worn, ...Object.entries(lb).filter(([k]) => k !== 'card' && k !== 'worn').map(([, v]) => v)]
     .flat().filter(Boolean);
   const images = [...new Set([...p.images, ...worn])];
   return { ...p, images };

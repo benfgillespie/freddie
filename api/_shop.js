@@ -169,6 +169,7 @@ const RANGE_EXTRAS = {
     swatches: { 'Faded Coal': '#3d3e40', 'Faded Eucalyptus': '#9a9a86' },
     wornCard: LOOK(3),
     lookbook: { card: LOOK(3), 'Faded Eucalyptus': [LOOK(3), LOOK(1)], 'Faded Coal': null },
+    shopWorn: ['/img/shop/nwa-worn-front.jpg', '/img/shop/nwa-worn-back.jpg'], // Faded Coal worn photos, shop pages only
   },
   'gfp-secret-spot-tee': {
     swatches: { 'Faded Burgundy': '#8b4650', 'Faded Navy': '#566078' },

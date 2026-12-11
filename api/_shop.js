@@ -167,7 +167,7 @@ const RANGE_EXTRAS = {
   },
   'gfp-nwa-tee': {
     swatches: { 'Faded Coal': '#3d3e40', 'Faded Eucalyptus': '#9a9a86' },
-    wornCard: LOOK(3),
+    wornCard: '/img/shop/nwa-worn-front.jpg', // title shot in the shop
     lookbook: { card: LOOK(3), 'Faded Eucalyptus': [LOOK(3), LOOK(1)], 'Faded Coal': null },
     shopWorn: ['/img/shop/nwa-worn-front.jpg', '/img/shop/nwa-worn-back.jpg'], // Faded Coal worn photos, shop pages only
   },
